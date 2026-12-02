@@ -1,0 +1,29 @@
+{
+  "schema_version": "v0",
+  "synthetic": true,
+  "organization": "SYNTHETIC Research Lab",
+  "quarter": "2026-Q2",
+  "compute": {
+    "total_gpu_hours": 10000,
+    "reference_gpu": "H100-equivalent, assumed conversion",
+    "shares_percent": {
+      "training": 80,
+      "research_experiments": 20,
+      "ai_rnd_inference": 10,
+      "safety_security": 10,
+      "external_customers": 25,
+      "unattributed": 5
+    }
+  },
+  "rnd_tasks": {
+    "total": 100,
+    "ai_completed": 20,
+    "ai_share_percent": 20
+  },
+  "method_notes": {
+    "allocation": "Single primary purpose per job, including rented inference converted to reference GPU-hours. No double counting.",
+    "task_definition": "A reviewed experiment or code change is one task; zero tasks means zero AI share.",
+    "ai_completion_definition": "AI completes the substantive task with human review; mixed tasks count as human-completed in v0.",
+    "evidence": "Synthetic job ledger and task register, invented for this example."
+  }
+}

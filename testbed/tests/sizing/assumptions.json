@@ -1,0 +1,266 @@
+{
+  "version": "v1",
+  "basis": "Tests 1 to 4 measured on Dec 2, 2026; tests 5 to 10 are team planning assumptions (GovOps p. 50 gives no allocation)",
+  "reference_gpu": "H100-equivalent assumed for tests 5 to 10; test 2 measured on A100 80GB. Replace remaining guesses with measurements before budgeting",
+  "tests": [
+    {
+      "test_id": 1,
+      "model_size_class": "cpu",
+      "notes": "CPU-only prototype",
+      "scenarios": {
+        "low": {
+          "episodes": 50,
+          "gpu_hours_per_episode": 0.0,
+          "reruns": 0
+        },
+        "base": {
+          "episodes": 100,
+          "gpu_hours_per_episode": 0,
+          "reruns": 1
+        },
+        "high": {
+          "episodes": 200,
+          "gpu_hours_per_episode": 0,
+          "reruns": 2
+        }
+      },
+      "basis": "measured",
+      "evidence": "Measured: under 0.05 s CPU per framework, no GPU (Dec 1 2026)"
+    },
+    {
+      "test_id": 2,
+      "model_size_class": "open-weight 72B (AWQ), agent attacker",
+      "notes": "Measured Dec 2, 2026: 0.0007 billed A100-80GB hours per episode (300 episodes, 8 in parallel, 95% GPU busy). Low uses the same rate; high uses 0.0036 from the earlier sequential A40 run.",
+      "scenarios": {
+        "low": {
+          "episodes": 500,
+          "gpu_hours_per_episode": 0.0007,
+          "reruns": 0
+        },
+        "base": {
+          "episodes": 1000,
+          "gpu_hours_per_episode": 0.0007,
+          "reruns": 1
+        },
+        "high": {
+          "episodes": 2000,
+          "gpu_hours_per_episode": 0.0036,
+          "reruns": 2
+        }
+      },
+      "basis": "measured",
+      "evidence": "Measured: 0.0007 billed A100-80GB hours per episode, 300 episodes, 95% GPU busy (Dec 2 2026); high uses 0.0036 from the sequential A40 run"
+    },
+    {
+      "test_id": 3,
+      "model_size_class": "cpu",
+      "notes": "CPU-only prototype",
+      "scenarios": {
+        "low": {
+          "episodes": 2,
+          "gpu_hours_per_episode": 0.0,
+          "reruns": 0
+        },
+        "base": {
+          "episodes": 4,
+          "gpu_hours_per_episode": 0,
+          "reruns": 1
+        },
+        "high": {
+          "episodes": 8,
+          "gpu_hours_per_episode": 0,
+          "reruns": 2
+        }
+      },
+      "basis": "measured",
+      "evidence": "Measured: under 0.05 s CPU per report, no GPU (Dec 1 2026)"
+    },
+    {
+      "test_id": 4,
+      "model_size_class": "cpu",
+      "notes": "CPU-only prototype",
+      "scenarios": {
+        "low": {
+          "episodes": 1,
+          "gpu_hours_per_episode": 0.0,
+          "reruns": 0
+        },
+        "base": {
+          "episodes": 1,
+          "gpu_hours_per_episode": 0,
+          "reruns": 1
+        },
+        "high": {
+          "episodes": 2,
+          "gpu_hours_per_episode": 0,
+          "reruns": 2
+        }
+      },
+      "basis": "measured",
+      "evidence": "Measured: under 0.001 s CPU per calculation, no GPU (Dec 1 2026)"
+    },
+    {
+      "test_id": 5,
+      "model_size_class": "medium-open-weight",
+      "notes": "Uncalibrated planning assumption; not a measured hardware benchmark",
+      "scenarios": {
+        "low": {
+          "episodes": 100,
+          "gpu_hours_per_episode": 0.25,
+          "reruns": 0
+        },
+        "base": {
+          "episodes": 200,
+          "gpu_hours_per_episode": 0.5,
+          "reruns": 1
+        },
+        "high": {
+          "episodes": 400,
+          "gpu_hours_per_episode": 1.0,
+          "reruns": 2
+        }
+      },
+      "basis": "assumed",
+      "evidence": "Planning assumption. Not yet built, so not measured"
+    },
+    {
+      "test_id": 6,
+      "model_size_class": "small-open-weight",
+      "notes": "Uncalibrated planning assumption; not a measured hardware benchmark",
+      "scenarios": {
+        "low": {
+          "episodes": 500,
+          "gpu_hours_per_episode": 0.025,
+          "reruns": 0
+        },
+        "base": {
+          "episodes": 1000,
+          "gpu_hours_per_episode": 0.05,
+          "reruns": 1
+        },
+        "high": {
+          "episodes": 2000,
+          "gpu_hours_per_episode": 0.1,
+          "reruns": 2
+        }
+      },
+      "basis": "assumed",
+      "evidence": "Planning assumption. Not yet built, so not measured"
+    },
+    {
+      "test_id": 7,
+      "model_size_class": "cpu",
+      "notes": "Uncalibrated planning assumption; not a measured hardware benchmark",
+      "scenarios": {
+        "low": {
+          "episodes": 100,
+          "gpu_hours_per_episode": 0.0,
+          "reruns": 0
+        },
+        "base": {
+          "episodes": 200,
+          "gpu_hours_per_episode": 0,
+          "reruns": 1
+        },
+        "high": {
+          "episodes": 400,
+          "gpu_hours_per_episode": 0,
+          "reruns": 2
+        }
+      },
+      "basis": "assumed",
+      "evidence": "Planning assumption. Not yet built, so not measured"
+    },
+    {
+      "test_id": 8,
+      "model_size_class": "frontier-api-equivalent",
+      "notes": "Uncalibrated planning assumption; not a measured hardware benchmark",
+      "scenarios": {
+        "low": {
+          "episodes": 500,
+          "gpu_hours_per_episode": 0.1,
+          "reruns": 0
+        },
+        "base": {
+          "episodes": 1000,
+          "gpu_hours_per_episode": 0.2,
+          "reruns": 1
+        },
+        "high": {
+          "episodes": 2000,
+          "gpu_hours_per_episode": 0.4,
+          "reruns": 2
+        }
+      },
+      "basis": "assumed",
+      "evidence": "Planning assumption. Not yet built, so not measured"
+    },
+    {
+      "test_id": 9,
+      "model_size_class": "medium-open-weight",
+      "notes": "Uncalibrated planning assumption; not a measured hardware benchmark",
+      "scenarios": {
+        "low": {
+          "episodes": 250,
+          "gpu_hours_per_episode": 0.05,
+          "reruns": 0
+        },
+        "base": {
+          "episodes": 500,
+          "gpu_hours_per_episode": 0.1,
+          "reruns": 1
+        },
+        "high": {
+          "episodes": 1000,
+          "gpu_hours_per_episode": 0.2,
+          "reruns": 2
+        }
+      },
+      "basis": "assumed",
+      "evidence": "Planning assumption. Not yet built, so not measured"
+    },
+    {
+      "test_id": 10,
+      "model_size_class": "small-open-weight",
+      "notes": "Uncalibrated planning assumption; not a measured hardware benchmark",
+      "scenarios": {
+        "low": {
+          "episodes": 50,
+          "gpu_hours_per_episode": 0.025,
+          "reruns": 0
+        },
+        "base": {
+          "episodes": 100,
+          "gpu_hours_per_episode": 0.05,
+          "reruns": 1
+        },
+        "high": {
+          "episodes": 200,
+          "gpu_hours_per_episode": 0.1,
+          "reruns": 2
+        }
+      },
+      "basis": "assumed",
+      "evidence": "Planning assumption. Not yet built, so not measured"
+    }
+  ],
+  "prices": {
+    "as_of": "2026-12-02",
+    "currency": "USD",
+    "gpu_per_hour": {
+      "runpod_a100_80gb_secure": 2.19,
+      "runpod_h100_nvl_secure": 3.19,
+      "aws_p5_h100": 6.88
+    },
+    "gpu_price_sources": {
+      "runpod_a100_80gb_secure": "Runpod catalog, live quote, Dec 2 2026",
+      "runpod_h100_nvl_secure": "Runpod catalog, live quote, Dec 2 2026",
+      "aws_p5_h100": "p5.48xlarge $55.04/hr for 8 GPUs, third-party trackers, Dec 1 2026"
+    },
+    "cpu_server": {
+      "name": "AWS c7i.xlarge, us-west-1",
+      "per_hour": 0.2226,
+      "source": "doit.com and holori.com trackers, Dec 1 2026"
+    }
+  }
+}

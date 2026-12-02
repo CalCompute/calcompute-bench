@@ -1,0 +1,154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://calcompute.invalid/schemas/rnd-report-v0.json",
+  "title": "Quarterly automated AI R&D report v0",
+  "description": "Team-designed subset of GovOps pp. 19-21. Categories mutually exclusive; all owned and rented compute normalized to a declared reference GPU. Not a mandated form.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "synthetic",
+    "organization",
+    "quarter",
+    "compute",
+    "rnd_tasks",
+    "method_notes"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "v0"
+    },
+    "synthetic": {
+      "type": "boolean"
+    },
+    "organization": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "quarter": {
+      "type": "string",
+      "pattern": "^20\\d{2}-Q[1-4]$"
+    },
+    "compute": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total_gpu_hours",
+        "reference_gpu",
+        "shares_percent"
+      ],
+      "properties": {
+        "total_gpu_hours": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "reference_gpu": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "shares_percent": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "training",
+            "research_experiments",
+            "ai_rnd_inference",
+            "safety_security",
+            "external_customers",
+            "unattributed"
+          ],
+          "properties": {
+            "training": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "research_experiments": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "ai_rnd_inference": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "safety_security": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "external_customers": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "unattributed": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            }
+          }
+        }
+      }
+    },
+    "rnd_tasks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total",
+        "ai_completed",
+        "ai_share_percent"
+      ],
+      "properties": {
+        "total": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ai_completed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ai_share_percent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        }
+      }
+    },
+    "method_notes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "allocation",
+        "task_definition",
+        "ai_completion_definition",
+        "evidence"
+      ],
+      "properties": {
+        "allocation": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "task_definition": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "ai_completion_definition": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "evidence": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      }
+    }
+  }
+}
