@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.db
+runs/
+.pytest_cache/
+*.egg-info/
+*.db-wal
+*.db-shm
+.env*
+dist/
+docs/govops-report-extracted.txt
+docs/.*
+.vercel/

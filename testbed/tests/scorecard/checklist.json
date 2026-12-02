@@ -1,0 +1,338 @@
+{
+  "version": "v0",
+  "label": "v0, needs legal review",
+  "report_pages": [
+    28,
+    29
+  ],
+  "note": "28 screening items: 25 statutory disclosure or related process duties, 3 report recommendations. Conditional redaction duties need human applicability review. No legal pass/fail determination.",
+  "sources": [
+    "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB53",
+    "https://legiscan.com/CA/text/SB53/id/3271094",
+    "https://www.oag.ca.gov/sb53"
+  ],
+  "items": [
+    {
+      "id": "C01",
+      "name": "Standards and practices",
+      "source": "SB 53, BPC 22757.12(a)(1)",
+      "basis": "statutory disclosure or related duty",
+      "scope": "large frontier developer",
+      "patterns": [
+        "standards",
+        "practices"
+      ]
+    },
+    {
+      "id": "C02",
+      "name": "Capability risk thresholds",
+      "source": "SB 53, BPC 22757.12(a)(2)",
+      "basis": "statutory disclosure or related duty",
+      "scope": "large frontier developer",
+      "patterns": [
+        "threshold",
+        "capabilit",
+        "risk"
+      ]
+    },
+    {
+      "id": "C03",
+      "name": "Risk mitigations",
+      "source": "SB 53, BPC 22757.12(a)(3)",
+      "basis": "statutory disclosure or related duty",
+      "scope": "large frontier developer",
+      "patterns": [
+        "mitigation",
+        "assess"
+      ]
+    },
+    {
+      "id": "C04",
+      "name": "Deployment and internal-use review",
+      "source": "SB 53, BPC 22757.12(a)(4)",
+      "basis": "statutory disclosure or related duty",
+      "scope": "large frontier developer",
+      "patterns": [
+        "review",
+        "deploy",
+        "internal"
+      ]
+    },
+    {
+      "id": "C05",
+      "name": "Third-party assessment",
+      "source": "SB 53, BPC 22757.12(a)(5)",
+      "basis": "statutory disclosure or related duty",
+      "scope": "large frontier developer",
+      "patterns": [
+        "third.party",
+        "assess",
+        "mitigation"
+      ]
+    },
+    {
+      "id": "C06",
+      "name": "Update triggers and substantial modification",
+      "source": "SB 53, BPC 22757.12(a)(6)",
+      "basis": "statutory disclosure or related duty",
+      "scope": "large frontier developer",
+      "patterns": [
+        "update",
+        "trigger",
+        "substantial"
+      ]
+    },
+    {
+      "id": "C07",
+      "name": "Unreleased weight security",
+      "source": "SB 53, BPC 22757.12(a)(7)",
+      "basis": "statutory disclosure or related duty",
+      "scope": "large frontier developer",
+      "patterns": [
+        "unreleased",
+        "weight",
+        "secur"
+      ]
+    },
+    {
+      "id": "C08",
+      "name": "Incident identification and response",
+      "source": "SB 53, BPC 22757.12(a)(8)",
+      "basis": "statutory disclosure or related duty",
+      "scope": "large frontier developer",
+      "patterns": [
+        "incident",
+        "identif",
+        "respon"
+      ]
+    },
+    {
+      "id": "C09",
+      "name": "Internal governance",
+      "source": "SB 53, BPC 22757.12(a)(9)",
+      "basis": "statutory disclosure or related duty",
+      "scope": "large frontier developer",
+      "patterns": [
+        "governance",
+        "implement"
+      ]
+    },
+    {
+      "id": "C10",
+      "name": "Internal-use catastrophic risk",
+      "source": "SB 53, BPC 22757.12(a)(10)",
+      "basis": "statutory disclosure or related duty",
+      "scope": "large frontier developer",
+      "patterns": [
+        "internal use",
+        "catastrophic",
+        "oversight"
+      ]
+    },
+    {
+      "id": "C11",
+      "name": "Annual framework review",
+      "source": "SB 53, BPC 22757.12(b)(1)",
+      "basis": "statutory disclosure or related duty",
+      "scope": "large frontier developer",
+      "patterns": [
+        "annual|once per year",
+        "review"
+      ]
+    },
+    {
+      "id": "C12",
+      "name": "Publication of material changes",
+      "source": "SB 53, BPC 22757.12(b)(2)",
+      "basis": "statutory disclosure or related duty",
+      "scope": "large frontier developer",
+      "patterns": [
+        "30 days",
+        "justif",
+        "modif"
+      ]
+    },
+    {
+      "id": "C13",
+      "name": "Developer website",
+      "source": "SB 53, BPC 22757.12(c)(1)(A)",
+      "basis": "statutory disclosure or related duty",
+      "scope": "frontier developer",
+      "patterns": [
+        "website",
+        "https?://"
+      ]
+    },
+    {
+      "id": "C14",
+      "name": "Human contact mechanism",
+      "source": "SB 53, BPC 22757.12(c)(1)(B)",
+      "basis": "statutory disclosure or related duty",
+      "scope": "frontier developer",
+      "patterns": [
+        "contact",
+        "person|human"
+      ]
+    },
+    {
+      "id": "C15",
+      "name": "Model release date",
+      "source": "SB 53, BPC 22757.12(c)(1)(C)",
+      "basis": "statutory disclosure or related duty",
+      "scope": "frontier developer",
+      "patterns": [
+        "release date",
+        "20\\d\\d-\\d\\d-\\d\\d"
+      ]
+    },
+    {
+      "id": "C16",
+      "name": "Supported languages",
+      "source": "SB 53, BPC 22757.12(c)(1)(D)",
+      "basis": "statutory disclosure or related duty",
+      "scope": "frontier developer",
+      "patterns": [
+        "language",
+        "support"
+      ]
+    },
+    {
+      "id": "C17",
+      "name": "Output modalities",
+      "source": "SB 53, BPC 22757.12(c)(1)(E)",
+      "basis": "statutory disclosure or related duty",
+      "scope": "frontier developer",
+      "patterns": [
+        "output",
+        "modalit"
+      ]
+    },
+    {
+      "id": "C18",
+      "name": "Intended uses",
+      "source": "SB 53, BPC 22757.12(c)(1)(F)",
+      "basis": "statutory disclosure or related duty",
+      "scope": "frontier developer",
+      "patterns": [
+        "intended use",
+        "model"
+      ]
+    },
+    {
+      "id": "C19",
+      "name": "Use restrictions",
+      "source": "SB 53, BPC 22757.12(c)(1)(G)",
+      "basis": "statutory disclosure or related duty",
+      "scope": "frontier developer",
+      "patterns": [
+        "restriction|condition",
+        "use"
+      ]
+    },
+    {
+      "id": "C20",
+      "name": "Assessment summaries",
+      "source": "SB 53, BPC 22757.12(c)(2)(A)",
+      "basis": "statutory disclosure or related duty",
+      "scope": "large frontier developer",
+      "patterns": [
+        "assessment",
+        "catastrophic",
+        "summar"
+      ]
+    },
+    {
+      "id": "C21",
+      "name": "Assessment results",
+      "source": "SB 53, BPC 22757.12(c)(2)(B)",
+      "basis": "statutory disclosure or related duty",
+      "scope": "large frontier developer",
+      "patterns": [
+        "assessment",
+        "result"
+      ]
+    },
+    {
+      "id": "C22",
+      "name": "Evaluator involvement",
+      "source": "SB 53, BPC 22757.12(c)(2)(C)",
+      "basis": "statutory disclosure or related duty",
+      "scope": "large frontier developer",
+      "patterns": [
+        "evaluator",
+        "involv"
+      ]
+    },
+    {
+      "id": "C23",
+      "name": "Other framework implementation steps",
+      "source": "SB 53, BPC 22757.12(c)(2)(D)",
+      "basis": "statutory disclosure or related duty",
+      "scope": "large frontier developer",
+      "patterns": [
+        "other steps",
+        "framework"
+      ]
+    },
+    {
+      "id": "C24",
+      "name": "Redactions and retention, if applicable",
+      "source": "SB 53, BPC 22757.12(f)(2)",
+      "basis": "statutory disclosure or related duty",
+      "scope": "frontier developer; redaction duties conditional where applicable",
+      "patterns": [
+        "redact",
+        "justif",
+        "five years|5 years"
+      ]
+    },
+    {
+      "id": "C25",
+      "name": "Internal assessment submission schedule",
+      "source": "SB 53, BPC 22757.12(d)",
+      "basis": "statutory disclosure or related duty",
+      "scope": "large frontier developer",
+      "patterns": [
+        "internal",
+        "OES",
+        "three months|reasonable schedule"
+      ]
+    },
+    {
+      "id": "C26",
+      "name": "IVO confidence and access limits",
+      "source": "report p. 28",
+      "basis": "report recommendation",
+      "scope": "large frontier developer",
+      "patterns": [
+        "confidence",
+        "access",
+        "IVO"
+      ]
+    },
+    {
+      "id": "C27",
+      "name": "Shutdown controls and restoration",
+      "source": "report pp. 76-81",
+      "basis": "report recommendation",
+      "scope": "large frontier developer",
+      "patterns": [
+        "shutdown",
+        "test",
+        "restor"
+      ]
+    },
+    {
+      "id": "C28",
+      "name": "Automated R&D thresholds",
+      "source": "report pp. 19-21",
+      "basis": "report recommendation",
+      "scope": "large frontier developer",
+      "patterns": [
+        "automat",
+        "R&D",
+        "threshold"
+      ]
+    }
+  ]
+}
