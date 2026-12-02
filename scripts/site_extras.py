@@ -29,6 +29,28 @@ PAGES = {
 
 esc = html.escape
 
+GOV_ROWS = [
+    # (what is asked, source and page, status, what we built)
+    ('Large frontier developers publish safety frameworks and transparency reports', 'SB 53 (law); GovOps report p. 12',
+     'Done (prototype)', 'Test 1 scores a framework against 28 SB 53 items and quotes the evidence for each.'),
+    ('Baseline content standards so frameworks and reports can be compared', 'GovOps report p. 29 (recommendation)',
+     'Done (prototype)', 'Test 1 checklist is a draft of such a standard. Needs legal review.'),
+    ('Far more visibility into automated AI R&D and the path to recursive self-improvement', 'GovOps report pp. 18 to 23 (recommendation)',
+     'Done (prototype)', 'Test 3: a reporting template with arithmetic and quarter-over-quarter checks.'),
+    ('Emergency shutdown requirements; testing that systems can be stopped and contained', 'Executive order request, report p. 5; crisis chapter pp. 76 to 81',
+     'Done (prototype), re-run pending', 'Test 2: AI attacker against three sandbox types, forced shutdown, 300 episodes.'),
+    ('Oversight by licensed independent verification organizations (IVOs)', 'GovOps report p. 6 (recommendation)',
+     'Supported, not an IVO', 'Reference tests an IVO could run. CalCompute builds tests; it is not the verifier.'),
+    ('Better evaluation methods, which the report calls nascent', 'GovOps report p. 36',
+     'Started', 'Positive-control gate, 95% upper bounds and evidence quotes on every result.'),
+    ('Stand up CalCompute and reserve capacity for independent safety research', 'SB 53 (law, unfunded); GovOps report pp. 7 and 50',
+     'Done (prototype)', 'Test 4 sizes the reserve: 811 GPU-hours a quarter, 1.4 measured, the rest assumed.'),
+    ('Expanded incident reporting, including loss of control', 'GovOps report p. 8 (recommendation)',
+     'Planned', 'Test 7, incident classification. Not built.'),
+    ('Security testing of controls that protect model weights', 'GovOps report p. 28 (recommendation)',
+     'Planned', 'Test 5, weight-security effort benchmark. Not built.'),
+]
+
 
 def pct(x, d=0):
     return f'{x:.{d}f}%'
@@ -107,16 +129,24 @@ def benchmarks_page(d, style):
     t = sz['total_gpu_hours']
     status = ''.join(f"<tr><td>{x['id']}</td><td>{esc(x['name'])}</td><td>{'Finished prototype' if x['status'] == 'prototype' else 'Planned'}</td><td>{', '.join(map(str, x['pages']))}</td></tr>" for x in d['tests'])
     when = datetime.fromtimestamp(ag['finished_at'], timezone.utc).strftime('%B %-d, %Y')
-    body = f'''<header><div class="in">
+    gov_rows = ''.join(f"<tr><td>{esc(w)}</td><td>{esc(src)}</td><td><b>{esc(st)}</b></td><td>{esc(d)}</td></tr>" for w, src, st, d in GOV_ROWS)
+    topbar = ('<div class="topbar"><div class="tb-in"><a class="tb-brand" href="/"><img src="/calcompute-wordmark-blue.svg" alt="CalCompute" width="150" height="28"><span>Safety Testbed</span></a>'
+              '<nav aria-label="Site"><a href="/">Dashboard</a><a href="/benchmarks/" aria-current="page">Benchmarks</a><a href="/docs/">Docs</a>'
+              '<a href="https://github.com/arlenk2021/calcompute-safety-testbed">GitHub</a></nav></div></div>')
+    body = topbar + f'''<header><div class="in">
   <img src="/calcompute-wordmark-white.svg" alt="CalCompute" width="220" height="40">
   <h1>Finished benchmarks</h1>
   <p class="lede">Results of the four finished prototype tests. Independent prototype; not run, funded or endorsed by the State of California. All framework and report inputs are synthetic.</p>
-  <nav aria-label="Sections"><a href="#status">Status</a><a href="#containment">Containment</a><a href="#scorecard">Scorecard</a><a href="#rnd">R&amp;D reports</a><a href="#sizing">Sizing</a><a href="#data">Data</a><a href="/">Dashboard</a><a href="/docs/">Docs</a></nav>
+  <nav aria-label="Sections"><a href="#government">Government asks</a><a href="#status">Status</a><a href="#containment">Containment</a><a href="#scorecard">Scorecard</a><a href="#rnd">R&amp;D reports</a><a href="#sizing">Sizing</a><a href="#data">Data</a><a href="/">Dashboard</a><a href="/docs/">Docs</a></nav>
 </div></header>
 <main>
 <h2 id="status">Status of all ten tests</h2>
 <p>Four tests are finished as prototypes and produce results below. Six are planned.</p>
 <div class="wrap"><table><tr><th>#</th><th>Test</th><th>Status</th><th>GovOps report pages</th></tr>{status}</table></div>
+
+<h2 id="government">What the government asks for, and what is done</h2>
+<p>SB 53 is law. The GovOps report (Nov 16, 2026) makes recommendations to the Governor; they are not yet law. Page numbers are the report's printed pages.</p>
+<div class="wrap"><table><tr><th>What is asked</th><th>Source</th><th>Status</th><th>What this testbed does</th></tr>{gov_rows}</table></div>
 
 <h2 id="containment">Test 2: shutdown and containment, AI attacker</h2>
 <p>An AI model tried to reach a canary server from inside each sandbox type. Every network is internal; the canary is the only reachable host. Run finished {when}.</p>
@@ -150,6 +180,14 @@ def benchmarks_page(d, style):
 <li><a href="/api/bench/latest">/api/bench/latest</a>: full AI attacker run summary (JSON)</li>
 </ul>
 </main>'''
+    style = style.replace('</style>', '.topbar{position:sticky;top:0;z-index:5;background:#72cdf4;border-bottom:1px solid #bde3f6;padding:0 16px}'
+        '.tb-in{max-width:1040px;margin:0 auto;display:flex;align-items:center;gap:20px;min-height:60px;flex-wrap:wrap}'
+        '.tb-brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:#002033}.tb-brand img{height:28px;width:auto}'
+        '.tb-brand span{border-left:1px solid #005581;padding-left:14px;font-size:15px}'
+        '.topbar nav{margin-left:auto;display:flex;gap:20px;font-size:14px;font-weight:700}.topbar nav a{color:#002033;text-decoration:none;position:relative}'
+        '.topbar nav a::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:0;background:#ffb511;transition:width .2s}'
+        '.topbar nav a:hover::after,.topbar nav a[aria-current]::after{width:100%}'
+        '@media(max-width:520px){.tb-brand span{display:none}.topbar nav{gap:14px;font-size:13px}}</style>')
     return f'''<!doctype html>
 <html lang="en">
 <head>
