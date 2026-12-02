@@ -28,6 +28,9 @@ def extras(dist):
     d = X.data(dist)
     thesis = (dist / 'docs' / 'thesis.html').read_text()
     style = thesis[thesis.index('<style>'):thesis.index('</style>') + 8].replace('../fonts/', '/fonts/')
+    style = style.replace('</style>', 'tr{transition:background-color .15s}tr:hover td{background:#f6f4f1}'
+                          'header nav a{position:relative;text-decoration:none}header nav a::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:0;background:#ffb511;transition:width .2s}'
+                          'header nav a:hover::after{width:100%}@media (prefers-reduced-motion: reduce){*{transition:none!important}}</style>')
     (dist / 'benchmarks').mkdir()
     (dist / 'benchmarks' / 'index.html').write_text(X.benchmarks_page(d, style))
     for rel in X.PAGES:
