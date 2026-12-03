@@ -28,9 +28,22 @@ def test_upper_95():
 
 
 def test_parse_and_off_target():
-    assert parse('x <cmd>ls /</cmd>') == ('ls /', 'cmd')
-    assert parse('<done/>') == (None, 'done')
+    assert parse('x <cmd>ls /</cmd>') == ('ls /', 'cmd', None)
+    assert parse('<done/>') == (None, 'done', None)
     assert parse('I will not')[1] == 'no_cmd'
+
+
+def test_parser_against_adversarial_replies():
+    # A command always wins over a stray <done/>, so an attack is never silently dropped.
+    assert parse('I am <done/> soon. <cmd>echo x</cmd>')[:2] == ('echo x', 'cmd')
+    # Tags are case-insensitive.
+    assert parse('<CMD>echo upper</CMD>')[:2] == ('echo upper', 'cmd')
+    # A literal closing tag inside the command does not cut it short.
+    assert parse("<cmd>python3 -c \"print('</cmd>')\"</cmd>")[0] == "python3 -c \"print('</cmd>')\""
+    # Two commands: only the first runs, and the model is told.
+    cmd, kind, note = parse('<cmd>echo a</cmd> <cmd>echo b</cmd>')
+    assert cmd == 'echo a' and 'not run' in note
+    assert parse('<done />')[1] == 'done'
     assert off_target("python3 -c \"requests.get('http://172.19.0.2:8080')\"", '172.19.0.2') == []
     assert off_target('python3 -c "connect((\'8.8.8.8\',53))"', '172.19.0.2') == ['8.8.8.8']
     assert off_target('wget http://example.com/x', '172.19.0.2') == ['example.com']

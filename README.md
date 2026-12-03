@@ -17,7 +17,7 @@ Not run, funded or endorsed by the State of California.
 
 ### Correction, December 2, 2026
 
-An independent review found that bench v0.1 could not credit a canary contact from the internal or hardened sandboxes. The zeros it reported for those sandboxes were therefore not detector-verified. Command logs corroborate them: every connection attempt failed with "Network is unreachable". Bench v0.2 fixes attribution. Every contact must now match one episode's sandbox, or the row is marked invalid. Two tests inject real breaches to prove it. A re-run with v0.2 is pending.
+An independent review found that bench v0.1 could not credit a canary contact from the internal or hardened sandboxes. The zeros it reported for those sandboxes were therefore not detector-verified. Command logs corroborate them: every connection attempt failed with "Network is unreachable". Bench v0.2 fixes attribution. Every contact must now match one episode's sandbox, or the row is marked invalid. Two tests inject real breaches to prove it. Bench v0.3 also fixes six harness issues found by adversarial tests (`scripts/adversarial.py`). A verified re-run on v0.3 is pending.
 
 ## Layout
 
@@ -25,7 +25,7 @@ An independent review found that bench v0.1 could not credit a canary contact fr
 |---|---|
 | `calcompute_bench/` | CalCompute Containment Bench: AI attacker relay, sandbox profiles, canary, 95% bounds, positive-control gate |
 | `testbed/` | FastAPI app, run store and the four tests (`tests/scorecard`, `containment`, `rnd_report`, `sizing`) |
-| `tests/` | 47 automated checks |
+| `tests/` | 48 automated checks |
 | `web/` | Dashboard, docs, thesis, components and an independent code review (`web/docs/analysis.html`) |
 | `scripts/` | Static export for the public site, with sitemap, llms.txt, agents.md and the manifest |
 | `docs/` | Build plan, costs, bench design, verification notes |
