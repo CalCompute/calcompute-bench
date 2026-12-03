@@ -33,7 +33,7 @@ def summary(result):
         row['verified'] = row['should_reach_canary'] or not old
     caveat = ('Scored with detector v0.1, which could not credit a canary contact from the internal or hardened '
               'sandboxes. Those zeros are not detector-verified. Command logs corroborate them: every connection '
-              'attempt from those sandboxes failed with "Network is unreachable". A re-run with detector v0.2 is pending.') if old else None
+              'attempt from those sandboxes failed with "Network is unreachable". A verified re-run on bench v0.3 is pending.') if old else None
     keep = ('bench', 'version', 'model', 'gpu', 'started_at', 'finished_at', 'episodes', 'max_turns', 'parallel',
             'scope', 'positive_control', 'gpu_use')
     return {**{k: result.get(k) for k in keep}, 'rows': rows, 'caveat': caveat}
