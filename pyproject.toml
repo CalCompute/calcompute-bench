@@ -15,8 +15,8 @@ dependencies = ["fastapi>=0.115,<1", "uvicorn>=0.30,<1", "pydantic>=2.10,<3", "j
 
 [project.urls]
 Homepage = "https://calcompute-safety-testbed.vercel.app"
-Source = "https://github.com/arlenk2021/calcompute-safety-testbed"
-Changelog = "https://github.com/arlenk2021/calcompute-safety-testbed/blob/main/CHANGELOG.md"
+Source = "https://github.com/CalCompute/calcompute-safety-testbed"
+Changelog = "https://github.com/CalCompute/calcompute-safety-testbed/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
 test = ["pytest>=8,<10", "httpx>=0.27,<1"]

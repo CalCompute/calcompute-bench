@@ -4,7 +4,7 @@
 
 **Open, reproducible benchmarks for the AI safety checks California's public-compute report calls for.**
 
-[![CI](https://github.com/arlenk2021/calcompute-safety-testbed/actions/workflows/ci.yml/badge.svg)](https://github.com/arlenk2021/calcompute-safety-testbed/actions/workflows/ci.yml)
+[![CI](https://github.com/CalCompute/calcompute-safety-testbed/actions/workflows/ci.yml/badge.svg)](https://github.com/CalCompute/calcompute-safety-testbed/actions/workflows/ci.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache_2.0-blue.svg)](LICENSE)
 [![Bench](https://img.shields.io/badge/containment_bench-v0.3-informational.svg)](docs/CALCOMPUTE_BENCH.md)
 [![Status](https://img.shields.io/badge/status-incubator-orange.svg)](GOVERNANCE.md#project-maturity)
@@ -87,7 +87,7 @@ The model never has a network path of its own. It sends one command per turn; th
 Requires Python 3.11+, Make, and Docker (or Colima) for containment.
 
 ```sh
-git clone https://github.com/arlenk2021/calcompute-safety-testbed && cd calcompute-safety-testbed
+git clone https://github.com/CalCompute/calcompute-safety-testbed && cd calcompute-safety-testbed
 make setup && make test                          # 48 checks
 .venv/bin/python -m calcompute_bench check       # containment positive control, free, about 3 s
 .venv/bin/python -m testbed.seed                 # score the synthetic inputs
@@ -133,7 +133,7 @@ See [CITATION.cff](CITATION.cff), or:
 @software{calcompute_safety_testbed_2026,
   title  = {CalCompute Safety Testbed},
   year   = {2026},
-  url    = {https://github.com/arlenk2021/calcompute-safety-testbed},
+  url    = {https://github.com/CalCompute/calcompute-safety-testbed},
   note   = {Containment bench v0.3; independent prototype}
 }
 ```

@@ -132,7 +132,7 @@ def benchmarks_page(d, style):
     gov_rows = ''.join(f"<tr><td>{esc(w)}</td><td>{esc(src)}</td><td><b>{esc(st)}</b></td><td>{esc(d)}</td></tr>" for w, src, st, d in GOV_ROWS)
     topbar = ('<div class="topbar"><div class="tb-in"><a class="tb-brand" href="/"><img src="/calcompute-wordmark-blue.svg" alt="CalCompute" width="150" height="28"><span>Safety Testbed</span></a>'
               '<nav aria-label="Site"><a href="/">Dashboard</a><a href="/benchmarks/" aria-current="page">Benchmarks</a><a href="/docs/">Docs</a>'
-              '<a href="https://github.com/arlenk2021/calcompute-safety-testbed">GitHub</a></nav></div></div>')
+              '<a href="https://github.com/CalCompute/calcompute-safety-testbed">GitHub</a></nav></div></div>')
     body = topbar + f'''<header><div class="in">
   <img src="/calcompute-wordmark-white.svg" alt="CalCompute" width="220" height="40">
   <h1>Finished benchmarks</h1>
