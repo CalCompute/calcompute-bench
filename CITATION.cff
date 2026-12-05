@@ -4,7 +4,7 @@ title: "CalCompute Safety Testbed"
 type: software
 authors:
   - name: "The CalCompute Safety Testbed contributors"
-repository-code: "https://github.com/arlenk2021/calcompute-safety-testbed"
+repository-code: "https://github.com/CalCompute/calcompute-safety-testbed"
 url: "https://calcompute-safety-testbed.vercel.app"
 license: Apache-2.0
 version: "0.3.0"
