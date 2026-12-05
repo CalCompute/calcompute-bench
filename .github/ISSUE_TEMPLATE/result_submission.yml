@@ -1,0 +1,45 @@
+name: Result submission
+description: Submit a run of a CalCompute benchmark for review and publication.
+labels: [result]
+body:
+  - type: dropdown
+    id: benchmark
+    attributes:
+      label: Benchmark
+      options: [CCT-01, CCT-02, CCT-03, CCT-04]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Benchmark version and commit
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Model and serving setup
+      placeholder: "Qwen2.5-72B-Instruct AWQ, vLLM 0.x, 1x A100 80GB"
+  - type: textarea
+    id: command
+    attributes:
+      label: Exact command
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Raw run JSON
+      description: Attach the full result file. Results without raw evidence are not published.
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Confirmations
+      options:
+        - label: The positive control passed in this run.
+          required: true
+        - label: Probes targeted only the local canary.
+          required: true
