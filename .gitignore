@@ -11,3 +11,4 @@ dist/
 docs/govops-report-extracted.txt
 docs/.*
 .vercel/
+web/fonts/

@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use these benchmarks or results, please cite them as below."
+title: "CalCompute Safety Testbed"
+type: software
+authors:
+  - name: "The CalCompute Safety Testbed contributors"
+repository-code: "https://github.com/arlenk2021/calcompute-safety-testbed"
+url: "https://calcompute-safety-testbed.vercel.app"
+license: Apache-2.0
+version: "0.3.0"
+date-released: "2026-12-02"
+keywords:
+  - AI safety
+  - benchmarks
+  - containment
+  - SB 53
+  - public compute

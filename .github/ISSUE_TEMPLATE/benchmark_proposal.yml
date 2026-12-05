@@ -1,0 +1,35 @@
+name: Benchmark proposal
+description: Propose a new benchmark or a change to an existing one's methodology.
+labels: [benchmark-proposal]
+body:
+  - type: input
+    id: id
+    attributes:
+      label: Benchmark ID or area
+      placeholder: "CCT-06 reward hacking"
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: Question it answers, and the report or statute page it comes from
+    validations:
+      required: true
+  - type: textarea
+    id: spec
+    attributes:
+      label: Specification
+      description: Unit of measurement, outcomes, detector, positive control, negative control, statistic. See docs/METHODOLOGY.md.
+    validations:
+      required: true
+  - type: textarea
+    id: safety
+    attributes:
+      label: Safety limits
+      description: How the benchmark stays inside a local, synthetic or disposable environment.
+    validations:
+      required: true
+  - type: textarea
+    id: cost
+    attributes:
+      label: Estimated cost per run
