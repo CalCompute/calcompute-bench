@@ -4,24 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Every component · CalCompute Bench</title>
+<!-- frame:head -->
+<link rel="stylesheet" href="/site.css">
+<script src="/site.js" defer></script>
+<!-- /frame:head -->
 <style>
-@font-face{font-family:"Lyon Text";src:url("../fonts/lyontext-regular-web.woff") format("woff");font-weight:400;font-display:swap}
-@font-face{font-family:"Lyon Text";src:url("../fonts/lyontext-bold-web.woff") format("woff");font-weight:700;font-display:swap}
-@font-face{font-family:Kievit;src:url("../fonts/KievitWebPro-Book.woff") format("woff");font-weight:400;font-display:swap}
-@font-face{font-family:Kievit;src:url("../fonts/KievitWebPro-Bold.woff") format("woff");font-weight:700;font-display:swap}
 :root{--ink:#002033;--blue:#005581;--gold:#ffb511;--line:#dbd5cd;--muted:#59636a;--soft:#f6f4f1}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:#fff;color:var(--ink);font:17px/1.7 Kievit,Arial,sans-serif;overflow-wrap:anywhere}
-header{background:var(--ink);color:#fff;padding:28px 16px 40px}
-header .in,main{max-width:820px;margin:0 auto}
-header img{width:220px;display:block}
-header nav{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px}
-header a{color:#cfe3ee}
-h1{font:700 44px/1.15 "Lyon Text",Georgia,serif;margin:26px 0 10px}
+body{color:var(--ink);font:17px/1.7 var(--sans);overflow-wrap:anywhere}
+.page-head{background:var(--ink);color:#fff;padding:28px 16px 40px}
+.page-head .in,main{max-width:820px;margin:0 auto}
+.page-head nav{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px}
+.page-head a{color:#cfe3ee}
+h1{font:500 44px/1.15 var(--sans);margin:0 0 10px}
 .lede{font-size:20px;color:#cfe3ee;margin:0}
 main{padding:12px 16px 80px}
-h2{font:700 30px/1.2 "Lyon Text",Georgia,serif;margin:56px 0 10px;padding-top:12px;border-top:1px solid var(--line)}
-h3{font:700 20px/1.3 Kievit,Arial,sans-serif;margin:30px 0 6px}
+h2{font:500 30px/1.2 var(--sans);margin:56px 0 10px;padding-top:12px;border-top:1px solid var(--line)}
+h3{font:500 20px/1.3 var(--sans);margin:30px 0 6px}
 a{color:var(--blue)}
 code{font:14px ui-monospace,Menlo,monospace;background:var(--soft);padding:1px 5px;border-radius:4px}
 pre{font:13.5px/1.55 ui-monospace,Menlo,monospace;background:var(--soft);padding:14px 16px;border-radius:8px;overflow-x:auto;white-space:pre}
@@ -30,22 +29,31 @@ table{border-collapse:collapse;width:100%;min-width:680px;font-size:15px;line-he
 th{text-align:left;font-size:13px;color:var(--muted);background:var(--soft);font-weight:700}
 th,td{overflow-wrap:normal;word-break:normal;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 .callout{border-left:4px solid var(--gold);background:#fffaf0;padding:12px 16px;margin:18px 0;border-radius:0 8px 8px 0}
-.thesis{font:400 24px/1.45 "Lyon Text",Georgia,serif;margin:18px 0}
+.thesis{font:400 24px/1.45 var(--sans);margin:18px 0}
 .tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;background:#e6f0f5;color:var(--blue);white-space:nowrap}
 .tag.no{background:#f3eeee;color:#7a3b3b}.tag.maybe{background:#fff4dc;color:#7a5a00}
 ol li,ul li{margin:4px 0}
-svg text{font-family:Kievit,Arial,sans-serif}
+svg text{font-family:var(--sans)}
 @media(max-width:600px){h1{font-size:34px}h2{font-size:25px}.thesis{font-size:20px}}
 </style>
 </head>
 <body>
-<header><div class="in">
-  <img src="../calcompute-wordmark-white.svg" alt="CalCompute">
+<!-- frame:header -->
+<a class="skip" href="#main">Skip to content</a>
+<header class="ch"><div class="ch-in">
+  <div class="ch-brand"><a href="https://californiacompute.org/"><img src="/images/brand/calcompute-wordmark-sticker.svg" alt="CalCompute" width="161" height="36"></a><a class="ch-home" href="/" aria-label="CalCompute Bench, home">bench</a></div>
+  <nav class="ch-nav" aria-label="Main navigation"><ul><li class="dd"><button type="button" aria-expanded="false" aria-controls="dd-0">Benchmarks <svg width="10" height="7" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="dd-menu" id="dd-0"><p>Finished</p><a href="/benchmarks/">All finished benchmarks</a><a href="/#done">Finished on the homepage</a><a href="/benchmarks/#containment">Containment, AI attacker</a><a href="/benchmarks/#scorecard">SB 53 framework scorecard</a><a href="/benchmarks/#rnd">R&amp;D report audit</a><a href="/benchmarks/#sizing">CalCompute sizing</a><p>For agents</p><a href="/llms.txt">llms.txt</a><a href="/.well-known/benchmarks.json">benchmarks.json</a></div></li><li class="dd"><button type="button" aria-expanded="false" aria-controls="dd-1">Tests <svg width="10" height="7" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="dd-menu" id="dd-1"><p>All 10 tests</p><a href="/#library">Test library</a><a href="/#boards">Leaderboards</a><a href="/#method">Test design</a><a href="/#suites">Test 2 suites</a></div></li><li class="dd"><button type="button" aria-expanded="false" aria-controls="dd-2">About <svg width="10" height="7" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="dd-menu" id="dd-2"><p>The project</p><a href="/docs/thesis.html">Thesis</a><a href="/docs/components.html">Every component</a><a href="/docs/">Documentation</a><a href="https://github.com/CalCompute/calcompute-bench">GitHub</a></div></li></ul></nav>
+  <a class="nav-cta" href="https://californiacompute.org/get-involved/">Take the survey</a>
+  <button class="ch-menu-btn" type="button" aria-expanded="false" aria-controls="ch-menu" aria-label="Menu"><svg aria-hidden="true" viewBox="0 0 22 16" width="22" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 2h20M1 8h20M1 14h20"/></svg></button>
+  <nav class="ch-menu" id="ch-menu" aria-label="Menu" hidden><ul><li><p>Finished</p></li><li><a href="/benchmarks/">All finished benchmarks</a></li><li><a href="/#done">Finished on the homepage</a></li><li><a href="/benchmarks/#containment">Containment, AI attacker</a></li><li><a href="/benchmarks/#scorecard">SB 53 framework scorecard</a></li><li><a href="/benchmarks/#rnd">R&amp;D report audit</a></li><li><a href="/benchmarks/#sizing">CalCompute sizing</a></li><li><p>For agents</p></li><li><a href="/llms.txt">llms.txt</a></li><li><a href="/.well-known/benchmarks.json">benchmarks.json</a></li><li><p>All 10 tests</p></li><li><a href="/#library">Test library</a></li><li><a href="/#boards">Leaderboards</a></li><li><a href="/#method">Test design</a></li><li><a href="/#suites">Test 2 suites</a></li><li><p>The project</p></li><li><a href="/docs/thesis.html">Thesis</a></li><li><a href="/docs/components.html">Every component</a></li><li><a href="/docs/">Documentation</a></li><li><a href="https://github.com/CalCompute/calcompute-bench">GitHub</a></li><li class="cta"><a class="nav-cta" href="https://californiacompute.org/get-involved/">Take the survey</a></li></ul></nav>
+</div></header>
+<!-- /frame:header -->
+<div class="page-head"><div class="in">
   <h1>Every component</h1>
   <p class="lede">What each piece is, how they connect and what each test checks, with real results. December 2026.</p>
   <nav><a href="#map">Map</a><a href="#parts">All parts</a><a href="#t1">Test 1</a><a href="#t2">Test 2</a><a href="#t3">Test 3</a><a href="#t4">Test 4</a><a href="#run">Run it</a><a href="thesis.html">Thesis</a><a href="index.html">All docs</a></nav>
-</div></header>
-<main>
+</div></div>
+<main id="main">
 
 <h2 id="map">How the pieces fit</h2>
 <p>Five layers. A request goes down the stack. Results come back up and are saved.</p>
@@ -65,9 +73,9 @@ svg text{font-family:Kievit,Arial,sans-serif}
 <p>Every file that does real work, with its size. Everything lives in <code>~/calcompute-bench</code>.</p>
 <div class="wrap"><table>
 <tr><th>Layer</th><th>File</th><th>Lines</th><th>What it does</th></tr>
-<tr><td>Pages</td><td><code>web/index.html</code></td><td>398</td><td>Dashboard. Leaderboards read live from the API</td></tr>
-<tr><td>Pages</td><td><code>web/docs/index.html</code></td><td>857</td><td>Docs site: architecture, each test, run it yourself, costs</td></tr>
-<tr><td>Pages</td><td><code>web/docs/thesis.html</code></td><td>155</td><td>Thesis, what sets the bench apart and the engine walk-through</td></tr>
+<tr><td>Pages</td><td><code>web/index.html</code></td><td>493</td><td>Dashboard. Leaderboards read live from the API</td></tr>
+<tr><td>Pages</td><td><code>web/docs/index.html</code></td><td>887</td><td>Docs site: architecture, each test, run it yourself, costs</td></tr>
+<tr><td>Pages</td><td><code>web/docs/thesis.html</code></td><td>162</td><td>Thesis, what sets the bench apart and the engine walk-through</td></tr>
 <tr><td>API</td><td><code>testbed/api.py</code></td><td>75</td><td>Routes: list tests, leaderboards, start a run, get a run. Blocks requests from other websites</td></tr>
 <tr><td>API</td><td><code>testbed/runner.py</code></td><td>58</td><td>Checks each request, runs one test at a time, saves the result or the error</td></tr>
 <tr><td>API</td><td><code>testbed/registry.py</code></td><td>13</td><td>The 10 tests with their report pages, access needs and status</td></tr>
@@ -145,5 +153,28 @@ make test                                   # 48 checks
 make run                                    # dashboard at http://127.0.0.1:8000
 .venv/bin/python -m calcompute_bench check  # containment positive control, free, about 3 s</pre>
 </main>
+<!-- frame:footer -->
+<footer class="cf">
+  <div class="cf-in">
+    <div class="fb">
+      <a href="https://californiacompute.org/" class="fb-mark" aria-label="CaliforniaCompute.org home"><img src="/images/brand/calcompute-icon-white.svg" alt="" width="512" height="512" decoding="async"><span aria-hidden="true"></span></a>
+      <p class="fb-tagline">California's Public AI Cloud</p>
+      <a class="fb-follow" href="https://research.californiacompute.org/" rel="noopener" target="_blank">Follow the Research ↗</a>
+      <div class="fb-social">
+        <div><a href="https://www.linkedin.com/company/calcompute/" aria-label="CalCompute on LinkedIn" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a><a href="https://x.com/CalCompute" aria-label="CalCompute on X" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.737-8.835L1.254 2.25H8.08l4.253 5.622 5.91-5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a><a href="https://github.com/CalCompute" aria-label="CalCompute on GitHub" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a><a href="https://join.slack.com/t/calcompute/shared_invite/zt-4ept8frp0-s35_861eT5uQRwVQ8_Uk0A" aria-label="CalCompute on Slack" rel="noopener" target="_blank"><img src="/images/apps/slack.svg" alt="" width="20" height="20"></a><a href="mailto:team@CaliforniaCompute.org" aria-label="Email CalCompute"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg></a></div>
+        <div><img src="/images/flag-ca.svg" alt="Flag of California"><img src="/images/flag-us.svg" alt="Flag of the United States"></div>
+      </div>
+    </div>
+    <div class="cf-col"><h2>Bench</h2><ul><li><a href="/benchmarks/">Finished benchmarks</a></li><li><a href="/#library">Test library</a></li><li><a href="/docs/">Documentation</a></li><li><a href="/docs/thesis.html">Thesis</a></li><li><a href="/docs/components.html">Every component</a></li></ul></div>
+    <div class="cf-col"><h2>For agents</h2><ul><li><a href="/llms.txt">llms.txt</a></li><li><a href="/.well-known/benchmarks.json">benchmarks.json</a></li><li><a href="https://github.com/CalCompute/calcompute-bench" rel="noopener" target="_blank">GitHub ↗</a></li></ul></div>
+    <div class="cf-col"><h2>Take part</h2><ul><li><a href="https://californiacompute.org/get-involved/" rel="noopener" target="_blank">Take the survey ↗</a></li><li><a href="https://research.californiacompute.org/" rel="noopener" target="_blank">Research Library ↗</a></li><li><a href="https://github.com/CalCompute/calcompute-bench/issues/new?template=result_submission.yml" rel="noopener" target="_blank">Submit a result</a></li><li><a href="https://github.com/CalCompute/calcompute-bench/security/advisories/new" rel="noopener" target="_blank">Report a flaw</a></li></ul></div>
+  </div>
+  <hr>
+  <div class="cf-legal">
+    <p>© 2026 CalCompute</p>
+    <p>Code under <a href="https://github.com/CalCompute/calcompute-bench/blob/main/LICENSE">Apache 2.0</a>. Documentation and results under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+  </div>
+</footer>
+<!-- /frame:footer -->
 </body>
 </html>

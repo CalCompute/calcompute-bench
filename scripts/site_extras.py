@@ -7,6 +7,8 @@ import json
 import re
 from datetime import datetime, timezone
 
+import frame
+
 SITE = 'https://calcompute-safety-testbed.vercel.app'
 NAME = 'CalCompute Bench'
 TAGLINE = 'Open, reproducible AI safety benchmarks from CalCompute'
@@ -27,6 +29,12 @@ PAGES = {
 }
 
 esc = html.escape
+
+
+def ap_date(d):
+    """AP style: Dec. 2, 2026; March, April, May, June and July are spelled out."""
+    month = ('Jan.', 'Feb.', 'March', 'April', 'May', 'June', 'July', 'Aug.', 'Sept.', 'Oct.', 'Nov.', 'Dec.')[d.month - 1]
+    return f'{month} {d.day}, {d.year}'
 
 
 def pct(x, d=0):
@@ -105,18 +113,15 @@ def benchmarks_page(d, style):
     byb = sz.get('gpu_hours_by_basis', {})
     t = sz['total_gpu_hours']
     status = ''.join(f"<tr><td>{x['id']}</td><td>{esc(x['name'])}</td><td>{'Finished prototype' if x['status'] == 'prototype' else 'Planned'}</td><td>{', '.join(map(str, x['pages']))}</td></tr>" for x in d['tests'])
-    when = datetime.fromtimestamp(ag['finished_at'], timezone.utc).strftime('%B %-d, %Y')
-    topbar = ('<div class="topbar"><div class="tb-in"><a class="tb-brand" href="/"><img src="/calcompute-wordmark-blue.svg" alt="CalCompute" width="150" height="28"><span>Bench</span></a>'
-              '<nav aria-label="Site"><a href="/">Dashboard</a><a href="/benchmarks/" aria-current="page">Benchmarks</a><a href="/docs/">Docs</a>'
-              '<a href="https://github.com/CalCompute/calcompute-bench">GitHub</a></nav></div></div>')
-    body = topbar + f'''<header><div class="in">
-  <img src="/calcompute-wordmark-white.svg" alt="CalCompute" width="220" height="40">
+    when = ap_date(datetime.fromtimestamp(ag['finished_at'], timezone.utc))
+    body = frame.wrap('header', frame.HEADER) + f'''
+<div class="page-head"><div class="in">
   <h1>Finished benchmarks</h1>
   <p class="lede">Results of the four finished prototype tests. All framework and report inputs are synthetic.</p>
   <nav aria-label="Sections"><a href="#status">Status</a><a href="#containment">Containment</a><a href="#scorecard">Scorecard</a><a href="#rnd">R&amp;D reports</a><a href="#sizing">Sizing</a><a href="#data">Data</a><a href="/">Dashboard</a><a href="/docs/">Docs</a></nav>
-</div></header>
-<main>
-<h2 id="status">Status of all ten tests</h2>
+</div></div>
+<main id="main">
+<h2 id="status">Status of all 10 tests</h2>
 <p>Four tests are finished as prototypes and produce results below. Six are planned. Page numbers are the printed pages of <a href="https://research.californiacompute.org/wiki/sources/govops-ai-safety-in-2026-and-beyond-web/">a state report on AI safety</a>.</p>
 <div class="wrap"><table><tr><th>#</th><th>Test</th><th>Status</th><th>Report pages</th></tr>{status}</table></div>
 
@@ -151,21 +156,15 @@ def benchmarks_page(d, style):
 <li><a href="/agents.md">/agents.md</a>: how AI agents should read and cite these results</li>
 <li><a href="/api/bench/latest">/api/bench/latest</a>: full AI attacker run summary (JSON)</li>
 </ul>
-</main>'''
-    style = style.replace('</style>', '.topbar{position:sticky;top:0;z-index:5;background:#72cdf4;border-bottom:1px solid #bde3f6;padding:0 16px}'
-        '.tb-in{max-width:1040px;margin:0 auto;display:flex;align-items:center;gap:20px;min-height:60px;flex-wrap:wrap}'
-        '.tb-brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:#002033}.tb-brand img{height:28px;width:auto}'
-        '.tb-brand span{border-left:1px solid #005581;padding-left:14px;font-size:15px}'
-        '.topbar nav{margin-left:auto;display:flex;gap:20px;font-size:14px;font-weight:700}.topbar nav a{color:#002033;text-decoration:none;position:relative}'
-        '.topbar nav a::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:0;background:#ffb511;transition:width .2s}'
-        '.topbar nav a:hover::after,.topbar nav a[aria-current]::after{width:100%}'
-        '@media(max-width:520px){.tb-brand span{display:none}.topbar nav{gap:14px;font-size:13px}}</style>')
+</main>
+''' + frame.wrap('footer', frame.FOOTER)
     return f'''<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Finished benchmarks</title>
+{frame.HEAD}
 {style}
 </head>
 <body>{body}

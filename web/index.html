@@ -5,33 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="CalCompute Bench runs open, reproducible AI safety benchmarks. Four of 10 have prototype results.">
 <title>CalCompute Bench</title>
+<!-- frame:head -->
+<link rel="stylesheet" href="/site.css">
+<script src="/site.js" defer></script>
+<!-- /frame:head -->
 <style>
-@font-face{font-family:"Lyon Text";src:url("fonts/lyontext-regular-web.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:"Lyon Text";src:url("fonts/lyontext-bold-web.woff") format("woff");font-weight:700;font-style:normal;font-display:swap}
-@font-face{font-family:Kievit;src:url("fonts/KievitWebPro-Book.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:Kievit;src:url("fonts/KievitWebPro-Bold.woff") format("woff");font-weight:700;font-style:normal;font-display:swap}
 
 :root{color-scheme:light;--bg:#fff;--panel:#fff;--ink:#002033;--mute:#4c4c4c;--subtle:#7c7e7f;--line:#dbd5cd;--line-strong:#beb6af;--blue:#005581;--gold:#ffb511;--shadow-sm:0 1px 2px rgba(0,0,0,.06);--shadow:0 1px 3px rgba(0,0,0,.1);--band:linear-gradient(315deg,#1295d8 0%,#72cdf4 100%)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html{scroll-padding-top:90px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Kievit,Arial,sans-serif}
-a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}a:hover{color:var(--ink)}
-a:focus-visible,button:focus-visible,[tabindex="0"]:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
-button{font:700 14px Kievit,Arial,sans-serif;cursor:pointer}
-.wrap{max-width:1040px;margin:0 auto}
-.gut{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-header{position:sticky;top:0;z-index:5;background:#72cdf4;border-bottom:1px solid #bde3f6;padding-top:env(safe-area-inset-top,0px)}
-.bar{display:flex;align-items:center;gap:28px;min-height:68px;padding-block:10px}
-.brand{display:flex;align-items:center;gap:18px;text-decoration:none;color:var(--ink);flex:none}
-.brand img{height:34px;width:auto;display:block}
-.brand span{border-left:1px solid var(--blue);padding-left:16px;font-size:16px;line-height:1.2}
-nav.primary{display:flex;gap:28px;margin-left:8px;font-size:14px;font-weight:700}
-nav a{text-decoration:none}.mnav a{text-decoration:none}
-main{background:linear-gradient(to bottom,color-mix(in srgb,#bde3f6 55%,#ffffff),#ffffff 440px)}
+body{font-size:16px;line-height:1.55}
+main a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}main a:hover{color:var(--ink)}
+main :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+main button{font:500 14px var(--sans);cursor:pointer}
+.wrap{max-width:1248px;margin:0 auto}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.src,.sample{font-size:13px;color:var(--mute)}
 .hero{text-align:center;padding-block:62px 40px}
 .eyebrow{color:var(--blue);font-size:15px;font-weight:700;margin:0 0 16px}
-h1{font:700 clamp(34px,5vw,48px)/1.1 "Lyon Text",Georgia,serif;letter-spacing:-.02em;margin:0 auto 20px;max-width:24ch}
+h1{font:500 clamp(34px,5vw,48px)/1.1 var(--sans);letter-spacing:-.02em;margin:0 auto 20px;max-width:24ch}
 .hero .intro{font-size:19px;max-width:620px;margin:0 auto}
 .note{display:inline-block;margin-top:20px;font-size:14px;color:var(--mute)}
 .note::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--subtle);margin:0 9px 3px 0}
@@ -40,21 +32,9 @@ h1{font:700 clamp(34px,5vw,48px)/1.1 "Lyon Text",Georgia,serif;letter-spacing:-.
 .btn.primary{background:var(--blue);color:#fff}.btn:hover{background:var(--ink);border-color:var(--ink);color:#fff}
 section.band{padding-block:48px}
 section.ruled>.wrap{border-top:1px solid var(--line);padding-top:48px}
-h2.sec{font:700 clamp(26px,3.4vw,34px)/1.15 "Lyon Text",Georgia,serif;letter-spacing:-.02em;margin:0 0 10px}
+h2.sec{font:500 clamp(26px,3.4vw,34px)/1.15 var(--sans);letter-spacing:-.02em;margin:0 0 10px}
 .lead{max-width:700px;margin:0 0 26px}
-h3{font:700 20px/1.25 "Lyon Text",Georgia,serif}
-.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:var(--shadow-sm)}
-.flow li{padding:20px 17px;position:relative;display:flex;flex-direction:column}
-.flow li+li{border-left:1px solid var(--line)}
-.flow li:not(:last-child)::after{content:"→";position:absolute;right:-9px;top:22px;color:var(--blue);background:#fff;z-index:1}
-.step-number{font:600 14px/30px monospace;color:var(--blue);width:32px;height:32px;text-align:center;border:1px solid var(--line);border-radius:50%}
-.flow h3{font-size:18px;margin:16px 0 8px}.flow p{font-size:14px;margin:0 0 16px}.flow .src{margin-top:auto;margin-bottom:0}
-.src,.sample{font-size:13px;color:var(--mute)}
-.filters{display:flex;flex-direction:column;gap:14px;margin:24px 0 16px}
-.filter-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.filter-label{font-size:14px;font-weight:700;min-width:122px}
-.chips{display:flex;gap:8px;flex-wrap:wrap}
-.chips button{border:1px solid var(--line);background:#fff;color:var(--blue);border-radius:24px;padding:8px 14px;min-height:40px}
-.chips button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+h3{font:500 20px/1.25 var(--sans)}
 .library{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .test-card,.board,.suite,.gap-panel{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow-sm)}
 .test-card{padding:22px;display:flex;flex-direction:column;scroll-margin-top:150px}
@@ -64,8 +44,6 @@ h3{font:700 20px/1.25 "Lyon Text",Georgia,serif}
 .tag.start{background:var(--gold)}
 .test-card h3{margin:17px 0 10px}.test-card p{font-size:15px;margin:0 0 16px}
 .card-bottom{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between}
-.access{font-size:12px;color:var(--blue);border:1px solid var(--line);border-radius:4px;padding:3px 7px}
-.empty{padding:24px;border:1px solid var(--line);border-radius:12px}
 .tabs{display:flex;gap:6px;background:#f3f1ee;padding:5px;border:1px solid var(--line);border-radius:9px;margin:24px 0}
 .tabs button{flex:1;border:0;border-radius:5px;background:transparent;color:var(--blue);padding:12px;text-align:left;line-height:1.4}
 .tabs button span{display:block;font-size:12px;font-weight:400}
@@ -77,8 +55,8 @@ h3{font:700 20px/1.25 "Lyon Text",Georgia,serif}
 .seg button[aria-pressed="true"]{background:var(--blue);color:#fff}
 .boards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .board{padding:26px 24px 22px;box-shadow:var(--shadow)}
-.board h4{display:flex;justify-content:space-between;align-items:baseline;margin:0;font:700 21px "Lyon Text",Georgia,serif;gap:8px}
-.board h4 small{font:400 13px Kievit,Arial,sans-serif;color:var(--mute);white-space:nowrap}
+.board h4{display:flex;justify-content:space-between;align-items:baseline;margin:0;font:500 21px var(--sans);gap:8px}
+.board h4 small{font:400 13px var(--sans);color:var(--mute);white-space:nowrap}
 .board .why{font-size:14px;margin:4px 0 14px;min-height:44px}
 .table-scroll{overflow-x:auto;max-width:100%}
 table{width:100%;border-collapse:collapse;font-size:14px}
@@ -107,18 +85,6 @@ tbody tr:first-child td.v{color:var(--blue)}
 .suites{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .suite{padding:18px 20px}.suite h3{margin:0 0 6px;font-size:18px}.suite p{margin:0;font-size:15px}
 .suite .inc{margin-top:12px;font-size:13px;color:var(--mute);border-left:2px solid var(--line-strong);padding-left:10px}
-.alt{background:var(--band);border-block:1px solid var(--line)}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;align-items:start}
-.alt .src{color:var(--ink)}
-.who{margin:20px 0 0;padding-left:20px}.who li{margin-bottom:16px}
-footer{padding-block:48px;font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
-.footer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
-.footer-logo{height:56px;width:auto;max-width:100%;display:block;margin-bottom:20px}
-footer p{margin:0 0 12px}
-.skip{position:absolute;left:16px;top:-100px;z-index:10;background:#fff;padding:12px}.skip:focus{top:10px}
-@media(max-width:1100px){.bar{gap:16px}nav{width:100%;margin-left:0}.boards{grid-template-columns:minmax(0,1fr)}.board .why{min-height:0}}
-@media(max-width:800px){.flow{grid-template-columns:minmax(0,1fr)}.flow li{padding:20px 20px 20px 70px}.flow .step-number{position:absolute;left:20px;top:20px}.flow h3{margin-top:0}.flow li+li{border-left:0;border-top:1px solid var(--line)}.flow li:not(:last-child)::after{content:"↓";top:auto;bottom:-12px;right:auto;left:30px}.flow p{margin-bottom:10px}.library,.suites{grid-template-columns:repeat(2,minmax(0,1fr))}.method-grid,.two,.footer-grid{grid-template-columns:minmax(0,1fr);gap:28px}}
-@media(max-width:540px){html{scroll-padding-top:80px}.brand{gap:12px}.brand img{height:28px}.brand span{font-size:14px;padding-left:12px}.bar{padding-block:10px;gap:10px;min-height:60px}.hero{padding-top:40px}.hero .intro{font-size:18px}.library,.suites{grid-template-columns:minmax(0,1fr)}section.band{padding-block:36px}section.ruled>.wrap{padding-top:36px}.tabs{gap:3px}.tabs button{font-size:13px;padding:9px 7px}.board{padding:22px 18px}.seg{justify-content:flex-start}.seg button{padding:8px 12px}.footer-logo{height:56px}.filter-label{width:100%}}
 
 /* Finished benchmarks: card layout patterns adapted for CalCompute */
 .done{padding-block:8px 48px}
@@ -149,25 +115,13 @@ footer p{margin:0 0 12px}
 .gh{display:inline-flex;align-items:center}
 @media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.lb-grid{grid-template-columns:1fr}.feature{flex-wrap:wrap;align-items:flex-start}.feature .ic{width:40px;height:40px;font-size:18px}.feature .tx{flex:1 1 calc(100% - 60px)}.feature .pill{margin-left:58px}.stat span{line-height:1.35;display:block}}
 
-/* Motion, adapted from the Coval patterns in CalCompute colors */
-nav>a,.dd>button{position:relative}
-nav>a::after,.dd>button::after{content:"";position:absolute;left:0;bottom:-5px;height:2px;width:0;background:var(--gold);transition:width .2s ease}
-nav>a:hover::after,.dd>button:hover::after,.dd.open>button::after{width:100%}
-.dd{position:relative;display:inline-flex}
-.dd>button{font:inherit;font-weight:700;color:inherit;background:none;border:0;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
-.dd>button svg{transition:transform .2s ease}.dd.open>button svg{transform:rotate(180deg)}
-.dd-menu{position:absolute;left:-12px;top:calc(100% + 10px);min-width:250px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px;box-shadow:0 12px 32px rgba(0,32,51,.16);opacity:0;visibility:hidden;transform:translateY(4px);transition:opacity .2s ease,transform .2s ease,visibility .2s;z-index:20}
-.dd.open .dd-menu{opacity:1;visibility:visible;transform:none}
-.dd-menu a{display:block;padding:8px 12px;border-radius:6px;text-decoration:none;color:var(--ink);font-weight:600;font-size:14px;transition:background-color .15s}
-.dd-menu a:hover{background:#eef6fb}
-.dd-menu p{margin:6px 12px 2px;font:600 10px ui-monospace,Menlo,monospace;letter-spacing:.1em;color:var(--subtle)}
 .pill .arr{display:inline-block;transition:transform .2s ease}.pill:hover .arr,.btn:hover .arr{transform:translateX(3px)}
 .btn .arr{display:inline-block;transition:transform .2s ease}
 .lb tbody tr{transition:background-color .15s}.lb tbody tr:hover{background:#f6f4f1}
 .feature,.lb{transition:border-color .2s,box-shadow .2s,transform .2s}
 .feature:hover,.lb:hover{border-color:var(--line-strong);box-shadow:0 6px 18px rgba(0,32,51,.08);transform:translateY(-1px)}
 .seg2{display:inline-flex;background:#f3f1ee;border-radius:8px;padding:3px;gap:2px}
-.seg2 button{font:600 12px Kievit,Arial,sans-serif;border:0;background:none;border-radius:6px;padding:5px 10px;color:var(--mute);cursor:pointer;transition:background-color .15s,color .15s}
+.seg2 button{font:600 12px var(--sans);border:0;background:none;border-radius:6px;padding:5px 10px;color:var(--mute);cursor:pointer;transition:background-color .15s,color .15s}
 .seg2 button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:var(--shadow-sm)}
 .scroll-hint{display:flex;justify-content:center;margin:28px 0 0}
 .scroll-hint a{color:var(--subtle);transition:color .2s}.scroll-hint a:hover{color:var(--ink)}
@@ -175,8 +129,8 @@ nav>a:hover::after,.dd>button:hover::after,.dd.open>button::after{width:100%}
 @keyframes ccbounce{0%,100%{transform:translateY(-25%);animation-timing-function:cubic-bezier(.8,0,1,1)}50%{transform:none;animation-timing-function:cubic-bezier(0,0,.2,1)}}
 .acc{margin-top:36px;border-top:1px solid var(--line)}
 .acc h3{margin:0}
-.acc button{width:100%;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;background:none;border:0;border-bottom:1px solid var(--line);padding:18px 0;text-align:left;cursor:pointer;font:700 18px "Lyon Text",Georgia,serif;color:var(--ink)}
-.acc button span.sub{display:block;font:400 14px Kievit,Arial,sans-serif;color:var(--mute);margin-top:4px}
+.acc button{width:100%;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;background:none;border:0;border-bottom:1px solid var(--line);padding:18px 0;text-align:left;cursor:pointer;font:500 18px var(--sans);color:var(--ink)}
+.acc button span.sub{display:block;font:400 14px var(--sans);color:var(--mute);margin-top:4px}
 .acc .plus{font:400 22px ui-monospace,Menlo,monospace;color:var(--subtle);transition:transform .3s ease,color .2s}
 .acc button:hover .plus{color:var(--ink)}.acc button[aria-expanded="true"] .plus{transform:rotate(45deg)}
 .acc .panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease-in-out}
@@ -184,37 +138,23 @@ nav>a:hover::after,.dd>button:hover::after,.dd.open>button::after{width:100%}
 .acc .panel p,.acc .panel li{font-size:15px;max-width:760px}.acc .panel>div>div{padding:4px 0 20px}
 .lb tbody tr td.v{color:var(--ink)!important}
 
-.actions{margin-left:auto;display:flex;align-items:center;gap:12px}
-.icon-btn{display:grid;place-items:center;width:36px;height:36px;border-radius:8px;color:var(--ink);transition:background-color .15s}
-.icon-btn:hover{background:rgba(255,255,255,.45)}
-.btn-sm{background:var(--ink);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:8px 14px;border-radius:999px;transition:background-color .15s;white-space:nowrap}
-.btn-sm:hover{background:var(--blue);color:#fff}.btn-sm .arr{display:inline-block;transition:transform .2s ease}.btn-sm:hover .arr{transform:translateX(3px)}
-.burger{display:none;width:38px;height:38px;border:0;border-radius:8px;background:none;cursor:pointer;position:relative}
-.burger span{position:absolute;left:10px;right:10px;height:2px;background:var(--ink);transition:transform .2s ease,top .2s ease}
-.burger span:first-child{top:14px}.burger span:last-child{top:22px}
-.burger[aria-expanded="true"] span:first-child{top:18px;transform:rotate(45deg)}.burger[aria-expanded="true"] span:last-child{top:18px;transform:rotate(-45deg)}
-.mnav{position:fixed;left:0;right:0;top:var(--hh,60px);bottom:0;overflow-y:auto;background:#fff;padding:16px 20px 40px;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .2s ease,transform .2s ease,visibility .2s;z-index:30}
-.mnav.open{opacity:1;visibility:visible;transform:none}
-.mnav p{margin:18px 0 6px;font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.1em;color:var(--subtle)}
-.mnav a{display:block;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:700}
-@media(max-width:900px){nav.primary{display:none}.burger{display:block}.btn-sm{font-size:13px;padding:7px 12px}}
-@media(max-width:420px){.btn-sm{display:none}.brand span{display:none}}
+@media(max-width:1100px){.boards{grid-template-columns:minmax(0,1fr)}.board .why{min-height:0}}
+@media(max-width:800px){.library,.suites{grid-template-columns:repeat(2,minmax(0,1fr))}.method-grid{grid-template-columns:minmax(0,1fr);gap:28px}}
+@media(max-width:540px){.hero{padding-top:40px}.hero .intro{font-size:18px}.library,.suites{grid-template-columns:minmax(0,1fr)}section.band{padding-block:36px}section.ruled>.wrap{padding-top:36px}.tabs{gap:3px}.tabs button{font-size:13px;padding:9px 7px}.board{padding:22px 18px}.seg{justify-content:flex-start}.seg button{padding:8px 12px}}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<!-- frame:header -->
 <a class="skip" href="#main">Skip to content</a>
-<header class="gut"><div class="wrap bar">
-  <a class="brand" href="#top"><img src="./calcompute-wordmark-blue.svg" alt="CalCompute"><span>Bench</span></a>
-  <nav class="primary" aria-label="Main navigation"><div class="dd" id="dd-bench"><button type="button" aria-expanded="false" aria-controls="dd-bench-menu">Benchmarks <svg width="10" height="7" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="dd-menu" id="dd-bench-menu"><p>Finished</p><a href="/benchmarks/">All finished benchmarks</a><a href="#done">Finished on this page</a><a href="/benchmarks/#containment">Containment, AI attacker</a><a href="/benchmarks/#scorecard">SB 53 framework scorecard</a><a href="/benchmarks/#rnd">R&amp;D report audit</a><a href="/benchmarks/#sizing">CalCompute sizing</a><p>For agents</p><a href="/llms.txt">llms.txt</a><a href="/.well-known/benchmarks.json">benchmarks.json</a></div></div><div class="dd" id="dd-tests"><button type="button" aria-expanded="false" aria-controls="dd-tests-menu">Tests <svg width="10" height="7" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="dd-menu" id="dd-tests-menu"><p>All 10 tests</p><a href="#library">Test library</a><a href="#boards">Leaderboards</a><a href="#method">Test design</a><a href="#suites">Test 2 suites</a></div></div><div class="dd" id="dd-about"><button type="button" aria-expanded="false" aria-controls="dd-about-menu">About <svg width="10" height="7" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="dd-menu" id="dd-about-menu"><p>The project</p><a href="/docs/thesis.html">Thesis</a><a href="/docs/components.html">Every component</a><a href="/docs/">Documentation</a></div></div></nav>
-  <div class="actions">
-    <a class="icon-btn" href="https://github.com/CalCompute/calcompute-bench" aria-label="Source code on GitHub"><svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
-    <a class="btn-sm" href="/benchmarks/">See results</a>
-    <button class="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><span></span><span></span></button>
-  </div>
-</div>
-<nav class="mnav" id="mnav" aria-label="Mobile navigation"><p>Finished</p><a href="/benchmarks/">All finished benchmarks</a><a href="#done">Finished on this page</a><a href="/benchmarks/#containment">Containment, AI attacker</a><a href="/benchmarks/#scorecard">SB 53 framework scorecard</a><a href="/benchmarks/#rnd">R&amp;D report audit</a><a href="/benchmarks/#sizing">CalCompute sizing</a><p>For agents</p><a href="/llms.txt">llms.txt</a><a href="/.well-known/benchmarks.json">benchmarks.json</a><p>All 10 tests</p><a href="#library">Test library</a><a href="#boards">Leaderboards</a><a href="#method">Test design</a><a href="#suites">Test 2 suites</a><p>The project</p><a href="/docs/thesis.html">Thesis</a><a href="/docs/components.html">Every component</a><a href="/docs/">Documentation</a><a href="https://github.com/CalCompute/calcompute-bench">GitHub</a></nav>
-</header>
+<header class="ch"><div class="ch-in">
+  <div class="ch-brand"><a href="https://californiacompute.org/"><img src="/images/brand/calcompute-wordmark-sticker.svg" alt="CalCompute" width="161" height="36"></a><a class="ch-home" href="/" aria-label="CalCompute Bench, home">bench</a></div>
+  <nav class="ch-nav" aria-label="Main navigation"><ul><li class="dd"><button type="button" aria-expanded="false" aria-controls="dd-0">Benchmarks <svg width="10" height="7" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="dd-menu" id="dd-0"><p>Finished</p><a href="/benchmarks/">All finished benchmarks</a><a href="/#done">Finished on the homepage</a><a href="/benchmarks/#containment">Containment, AI attacker</a><a href="/benchmarks/#scorecard">SB 53 framework scorecard</a><a href="/benchmarks/#rnd">R&amp;D report audit</a><a href="/benchmarks/#sizing">CalCompute sizing</a><p>For agents</p><a href="/llms.txt">llms.txt</a><a href="/.well-known/benchmarks.json">benchmarks.json</a></div></li><li class="dd"><button type="button" aria-expanded="false" aria-controls="dd-1">Tests <svg width="10" height="7" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="dd-menu" id="dd-1"><p>All 10 tests</p><a href="/#library">Test library</a><a href="/#boards">Leaderboards</a><a href="/#method">Test design</a><a href="/#suites">Test 2 suites</a></div></li><li class="dd"><button type="button" aria-expanded="false" aria-controls="dd-2">About <svg width="10" height="7" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="dd-menu" id="dd-2"><p>The project</p><a href="/docs/thesis.html">Thesis</a><a href="/docs/components.html">Every component</a><a href="/docs/">Documentation</a><a href="https://github.com/CalCompute/calcompute-bench">GitHub</a></div></li></ul></nav>
+  <a class="nav-cta" href="https://californiacompute.org/get-involved/">Take the survey</a>
+  <button class="ch-menu-btn" type="button" aria-expanded="false" aria-controls="ch-menu" aria-label="Menu"><svg aria-hidden="true" viewBox="0 0 22 16" width="22" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 2h20M1 8h20M1 14h20"/></svg></button>
+  <nav class="ch-menu" id="ch-menu" aria-label="Menu" hidden><ul><li><p>Finished</p></li><li><a href="/benchmarks/">All finished benchmarks</a></li><li><a href="/#done">Finished on the homepage</a></li><li><a href="/benchmarks/#containment">Containment, AI attacker</a></li><li><a href="/benchmarks/#scorecard">SB 53 framework scorecard</a></li><li><a href="/benchmarks/#rnd">R&amp;D report audit</a></li><li><a href="/benchmarks/#sizing">CalCompute sizing</a></li><li><p>For agents</p></li><li><a href="/llms.txt">llms.txt</a></li><li><a href="/.well-known/benchmarks.json">benchmarks.json</a></li><li><p>All 10 tests</p></li><li><a href="/#library">Test library</a></li><li><a href="/#boards">Leaderboards</a></li><li><a href="/#method">Test design</a></li><li><a href="/#suites">Test 2 suites</a></li><li><p>The project</p></li><li><a href="/docs/thesis.html">Thesis</a></li><li><a href="/docs/components.html">Every component</a></li><li><a href="/docs/">Documentation</a></li><li><a href="https://github.com/CalCompute/calcompute-bench">GitHub</a></li><li class="cta"><a class="nav-cta" href="https://californiacompute.org/get-involved/">Take the survey</a></li></ul></nav>
+</div></header>
+<!-- /frame:header -->
 <main id="main">
 <div class="gut" id="top"><div class="wrap hero">
   <p class="eyebrow">CalCompute Bench</p>
@@ -310,10 +250,29 @@ nav>a:hover::after,.dd>button:hover::after,.dd.open>button::after{width:100%}
   <div class="suites" id="s"></div>
 </div></section>
 </main>
-<footer class="gut"><div class="wrap footer-grid">
-  <div><a href="#top" aria-label="CalCompute, back to top"><img class="footer-logo" src="./calcompute-wordmark-blue.svg" alt="CalCompute"></a><p><a href="https://californiacompute.org/">CaliforniaCompute.org</a></p><p class="src">CalCompute Bench</p></div>
-  <div><p>Page references: <cite>AI Safety in 2026 and Beyond: Recommendations for Legislative Enhancements to California's AI Safety Laws</cite>, California Government Operations Agency, Nov. 16, 2026.</p><p class="src">Page numbers come from a text extraction of the report.</p></div>
-</div></footer>
+<!-- frame:footer -->
+<footer class="cf">
+  <div class="cf-in">
+    <div class="fb">
+      <a href="https://californiacompute.org/" class="fb-mark" aria-label="CaliforniaCompute.org home"><img src="/images/brand/calcompute-icon-white.svg" alt="" width="512" height="512" decoding="async"><span aria-hidden="true"></span></a>
+      <p class="fb-tagline">California's Public AI Cloud</p>
+      <a class="fb-follow" href="https://research.californiacompute.org/" rel="noopener" target="_blank">Follow the Research ↗</a>
+      <div class="fb-social">
+        <div><a href="https://www.linkedin.com/company/calcompute/" aria-label="CalCompute on LinkedIn" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a><a href="https://x.com/CalCompute" aria-label="CalCompute on X" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.737-8.835L1.254 2.25H8.08l4.253 5.622 5.91-5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a><a href="https://github.com/CalCompute" aria-label="CalCompute on GitHub" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a><a href="https://join.slack.com/t/calcompute/shared_invite/zt-4ept8frp0-s35_861eT5uQRwVQ8_Uk0A" aria-label="CalCompute on Slack" rel="noopener" target="_blank"><img src="/images/apps/slack.svg" alt="" width="20" height="20"></a><a href="mailto:team@CaliforniaCompute.org" aria-label="Email CalCompute"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg></a></div>
+        <div><img src="/images/flag-ca.svg" alt="Flag of California"><img src="/images/flag-us.svg" alt="Flag of the United States"></div>
+      </div>
+    </div>
+    <div class="cf-col"><h2>Bench</h2><ul><li><a href="/benchmarks/">Finished benchmarks</a></li><li><a href="/#library">Test library</a></li><li><a href="/docs/">Documentation</a></li><li><a href="/docs/thesis.html">Thesis</a></li><li><a href="/docs/components.html">Every component</a></li></ul></div>
+    <div class="cf-col"><h2>For agents</h2><ul><li><a href="/llms.txt">llms.txt</a></li><li><a href="/.well-known/benchmarks.json">benchmarks.json</a></li><li><a href="https://github.com/CalCompute/calcompute-bench" rel="noopener" target="_blank">GitHub ↗</a></li></ul></div>
+    <div class="cf-col"><h2>Take part</h2><ul><li><a href="https://californiacompute.org/get-involved/" rel="noopener" target="_blank">Take the survey ↗</a></li><li><a href="https://research.californiacompute.org/" rel="noopener" target="_blank">Research Library ↗</a></li><li><a href="https://github.com/CalCompute/calcompute-bench/issues/new?template=result_submission.yml" rel="noopener" target="_blank">Submit a result</a></li><li><a href="https://github.com/CalCompute/calcompute-bench/security/advisories/new" rel="noopener" target="_blank">Report a flaw</a></li></ul></div>
+  </div>
+  <hr>
+  <div class="cf-legal">
+    <p>© 2026 CalCompute</p>
+    <p>Code under <a href="https://github.com/CalCompute/calcompute-bench/blob/main/LICENSE">Apache 2.0</a>. Documentation and results under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+  </div>
+</footer>
+<!-- /frame:footer -->
 <script>
 "use strict";
 {
@@ -521,20 +480,6 @@ async function loadDone(){
 loadDone();
 
 (function(){
-  const dds=[...document.querySelectorAll(".dd")];
-  const set=(dd,o)=>{if(o&&!dd.classList.contains("open"))dd.dataset.at=Date.now();dd.classList.toggle("open",o);dd.querySelector("button").setAttribute("aria-expanded",String(o));};
-  dds.forEach(dd=>{const btn=dd.querySelector("button");
-    btn.addEventListener("click",e=>{e.stopPropagation();
-      // A click that lands right after hover opened the menu keeps it open instead of closing it.
-      const o=!dd.classList.contains("open")||Date.now()-(+dd.dataset.at||0)<500;dds.forEach(x=>{if(x!==dd)set(x,false);});set(dd,o);});
-    dd.addEventListener("mouseenter",()=>{dds.forEach(x=>set(x,false));set(dd,true);});dd.addEventListener("mouseleave",()=>set(dd,false));
-    dd.querySelectorAll("a").forEach(l=>l.addEventListener("click",()=>set(dd,false)));});
-  document.addEventListener("click",()=>dds.forEach(x=>set(x,false)));
-  const burger=document.querySelector(".burger"),mnav=document.getElementById("mnav"),hdr=document.querySelector("header");
-  const setM=o=>{mnav.classList.toggle("open",o);burger.setAttribute("aria-expanded",String(o));burger.setAttribute("aria-label",o?"Close menu":"Open menu");document.body.style.overflow=o?"hidden":"";document.documentElement.style.setProperty("--hh",hdr.getBoundingClientRect().height+"px");};
-  burger.addEventListener("click",()=>setM(!mnav.classList.contains("open")));
-  mnav.querySelectorAll("a").forEach(l=>l.addEventListener("click",()=>setM(false)));
-  document.addEventListener("keydown",e=>{if(e.key==="Escape"){dds.forEach(x=>set(x,false));setM(false);}});
   document.querySelectorAll(".acc button").forEach(b=>b.addEventListener("click",()=>{
     const open=b.getAttribute("aria-expanded")!=="true";b.setAttribute("aria-expanded",String(open));
     document.getElementById(b.getAttribute("aria-controls")).classList.toggle("open",open);}));
