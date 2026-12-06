@@ -1,6 +1,6 @@
 # Roadmap
 
-Priorities are set in public issues. Dates are targets, not commitments.
+Priorities are set in public issues. Dates are targets.
 
 ## Now
 - Verified CCT-02 re-run on bench v0.3, so the internal and hardened results can drop the unverified label.
@@ -14,5 +14,5 @@ Priorities are set in public issues. Dates are targets, not commitments.
 - Third-party reproduction of every published result.
 
 ## Later
-- CCT-05 weight security, CCT-06 reward hacking, CCT-07 incident reporting, CCT-08 misuse, CCT-09 monitoring, CCT-10 evaluator proficiency.
+- CCT-05 weight security, CCT-06 reward hacking, CCT-07 incident reporting, CCT-08 misuse, CCT-09 monitoring and CCT-10 evaluator proficiency.
 - Signed result files and a submission process for outside results.

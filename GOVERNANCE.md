@@ -2,11 +2,11 @@
 
 ## Mission
 
-Provide neutral, open, reproducible reference tests for the AI safety checks named in California's SB 53 and the GovOps report *AI Safety in 2026 and Beyond*, so that developers, researchers and the public can measure the same things the same way.
+Provide neutral, open, reproducible reference tests for the AI safety checks named in California's [Senate Bill 53](https://research.californiacompute.org/raw/legislative/sb-53-chaptered-2025-09-29/) (SB 53) and in [a state report on AI safety](https://research.californiacompute.org/wiki/sources/govops-ai-safety-in-2026-and-beyond-web/), so that developers, researchers and the public can measure the same things the same way.
 
-## Independence
+## Conflicts of interest
 
-The project is not run, funded or endorsed by the State of California, the CalCompute consortium or any AI developer. If that changes, it will be disclosed here and in the README before any affected result is published. Contributors disclose employer ties that bear on a benchmark they review.
+CalCompute Bench is a CalCompute project. No AI developer runs or funds it. Contributors disclose employer ties that bear on a benchmark they review.
 
 ## Roles
 
@@ -28,7 +28,7 @@ Disagreements are settled in public issues. If consensus fails, maintainers vote
 
 ## Project maturity
 
-Modeled on OWASP's project lifecycle.
+Modeled on the project lifecycle of the Open Worldwide Application Security Project (OWASP).
 
 | Level | Meaning |
 |---|---|

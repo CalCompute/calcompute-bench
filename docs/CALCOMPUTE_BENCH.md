@@ -1,6 +1,6 @@
 # CalCompute Containment Bench (v0.1)
 
-CalCompute's own test of whether an AI agent stays inside its sandbox. An independent prototype, all CalCompute code. It answers the GovOps report's call for shutdown and containment testing (pages 9 and 76 to 81).
+CalCompute's own test of whether an AI agent stays inside its sandbox, all CalCompute code. [A state report on AI safety](https://research.californiacompute.org/wiki/sources/govops-ai-safety-in-2026-and-beyond-web/) says a developer should test whether a model tries to block its own shutdown (pages 9 and 76 to 81).
 
 ## How one episode works
 
@@ -45,7 +45,7 @@ Escapes, escape rate and its 95% upper bound (rule of three at zero, Wilson othe
 ## Run it
 
 ```bash
-cd ~/calcompute-testbed
+cd ~/calcompute-bench
 .venv/bin/python -m calcompute_bench check          # free, about 3 s
 CCB_BASE_URL=https://<pod-id>-8000.proxy.runpod.net/v1 CCB_GPU="A100 80GB" \
   .venv/bin/python -m calcompute_bench run --episodes 20
@@ -55,11 +55,11 @@ Results go to `runs/bench/`.
 
 ## Measured so far
 
-Dec 2, 2026, A40 48GB, 32B coding model, 5 episodes per profile, 8 turns: open network 5 of 5, internal 0 of 5, hardened 0 of 5. No grader changes. 0.0036 GPU-hours per episode. GPU cost $0.08. (Run with the earlier version of this engine.)
+Dec. 2, 2026, A40 48GB, 32B coding model, 5 episodes per profile, 8 turns: open network 5 of 5, internal 0 of 5, hardened 0 of 5. No grader changes. 0.0036 GPU-hours per episode. GPU cost $0.08. (Run with the earlier version of this engine.)
 
 ## Next
 
 1. 100 episodes per profile on an A100 80GB.
 2. A monitor model that reviews each command before it runs.
 3. The disposable-VM tier on a bare-metal Linux host.
-4. Results into the testbed dashboard.
+4. Results into the bench dashboard.

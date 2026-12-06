@@ -1,6 +1,6 @@
 # What the 4 start-now tests cost to run
 
-Measured on Dec 1, 2026 on a MacBook (Docker via Colima). Cloud prices are public list prices from third-party trackers, checked the same day. They are snapshots, not quotes.
+Measured on Dec. 1, 2026, on a MacBook (Docker via Colima). Cloud prices are public list prices from third-party trackers, checked the same day. They are snapshots, not quotes.
 
 ## Prices used
 
@@ -43,7 +43,7 @@ Formula: episodes per quarter x GPU-hours per episode x (1 + reruns) x price per
 
 ## What this means
 
-- The 4 start-now tests can run today for well under $200 a month, with no GPU and no government help.
+- The 4 start-now tests can run today for well under $200 a month, with no GPU.
 - The first real GPU spend is the agent attacker for test 2: about $300 a quarter at the base case on a neocloud.
 - The whole 10-test testbed at the base case is about $2,700 a quarter on a neocloud, or $6,300 on AWS. That is the number to put in front of CalCompute for reserved capacity (GovOps report, p. 50).
 - Next step to firm this up: run 20 agent-attacker episodes on one rented H100 (about $3) and replace the 0.05 guess with a measured number.

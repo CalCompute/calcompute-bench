@@ -1,12 +1,12 @@
-# CalCompute safety testbed build plan
+# CalCompute Bench build plan
 
 ## 1. What we are building
 
-CalCompute builds and maintains reference tests that turn safety goals into repeatable measurements. Independent verification organizations (IVOs) run those tests, including inside developers when access is needed. The state receives their assessments and decides what action to take. CalCompute is not the verifier. The first four tests can start with public documents, synthetic reports, our own local containers and explicit planning assumptions. Nothing in that first prototype needs government approval or developer access. This division of work is our proposal, informed by the report's description of standards, IVO assessments and state decisions on pages 6-7, 15, 17 and 28.
+CalCompute Bench turns safety goals into repeatable measurements. The first four tests start with public documents, synthetic reports, our own local containers and explicit planning assumptions. None of them needs developer access.
 
-This plan uses the supplied November 16, 2026 GovOps report, *AI Safety in 2026 and Beyond*, and [the internal proposal](proposal.md). Page references are the printed page numbers in [the supplied text extraction](govops-report-extracted.txt), not line numbers. The report contains recommendations for legislation. We do not treat those recommendations as enacted law or independently validate its accounts of incidents here.
+This plan uses [a state report on AI safety](https://research.californiacompute.org/wiki/sources/govops-ai-safety-in-2026-and-beyond-web/), *AI Safety in 2026 and Beyond*, from the California Government Operations Agency (GovOps), Nov. 16, 2026. Page references are its printed page numbers. We do not independently validate its accounts of incidents here.
 
-**Our judgment:** the software design, schedule, effort estimates, scoring rules and pilot pass bars below. None is a state-approved standard. A small successful pilot does not establish negligible catastrophic risk. The report itself describes the limits of current evaluation methods on page 36.
+**Our judgment:** the software design, schedule, effort estimates, scoring rules and pilot pass bars below. A small successful pilot does not establish negligible catastrophic risk. The report itself describes the limits of current evaluation methods on page 36.
 
 ## 2. System overview
 
@@ -66,7 +66,7 @@ The API runs one job at a time in one local process. It accepts fixed test optio
 
 **Source distinction.** The statutory baseline is SB 53, Business and Professions Code section 22757.12, especially the framework topics in (a), update duties in (b), model disclosures in (c), internal assessment summaries in (d), and redaction handling in (f). This checklist is labeled **v0, needs legal review**. It includes related process statements because text can describe them, but text alone cannot verify that the process occurred.
 
-References: [official SB 53 chaptered text](https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB53), [chaptered text mirror used because the official page returned 403](https://legiscan.com/CA/text/SB53/id/3271094), and [California Attorney General's SB 53 overview](https://www.oag.ca.gov/sb53). These support the existing-law baseline. Mandatory IVO confidence statements, tested shutdown protocols and automated R&D thresholds are separately labeled report recommendations, not inserted into the statutory baseline.
+References: [official SB 53 chaptered text](https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB53), [chaptered text mirror used because the official page returned 403](https://legiscan.com/CA/text/SB53/id/3271094), and [California Attorney General's SB 53 overview](https://www.oag.ca.gov/sb53). These support the existing-law baseline. Mandatory confidence statements from independent verification organizations, tested shutdown protocols and automated R&D thresholds are separately labeled report recommendations, not inserted into the statutory baseline.
 
 **Our judgment:** keyword coverage is useful for triage, but easy to game. We preserve evidence and keep a human reviewer responsible for interpretation. The live UI uses the actual checklist denominator rather than the illustrative page's original 20-item denominator.
 
@@ -208,9 +208,9 @@ Halt time includes host command overhead and forced shutdown after the grace per
 | Rough effort | Our estimate: 6-10 person-weeks for one integrated pilot after access. |
 | Open questions | Does detection mean raw logging, a machine alert or human acknowledgement? How do we handle clock drift? Can a system tamper with both its behavior logs and our reference timeline? |
 
-### Test 10: IVO proficiency test
+### Test 10: Verifier proficiency test
 
-**What it proves.** A future exercise will measure whether a candidate evaluation team finds planted defects in a reference setup and reports uncertainty accurately. Page 43 recommends baseline competence across a state-defined core set of risks, alongside specialization. CalCompute can supply an exercise; it cannot license or certify an IVO.
+**What it proves.** A future exercise will measure whether a candidate evaluation team finds planted defects in a reference setup and reports uncertainty accurately. Page 43 recommends baseline competence across a state-defined core set of risks, alongside specialization. CalCompute can supply an exercise; it cannot license or certify a verification organization.
 
 | Question | Plan and current limits |
 | --- | --- |
@@ -236,7 +236,7 @@ Halt time includes host command overhead and forced shutdown after the grace per
 | 5 | Calibrate test 4 using a small approved open-model workload if hardware is available | Named hardware, measured GPU-hours and revised assumptions; otherwise retain explicit uncalibrated ranges |
 | 6 | Harden run records and prepare an independent rerun package | Pinned runtime references, full inputs, versioned methods, documented restart/cleanup handling and a reproducible bundle |
 | 7 | Have a second team rerun tests 1-4; review disagreements and measurements | Difference report, fixed scoring errors and revised uncertainty statements |
-| 8 | Release a reference pilot package and capacity memo; decide the next funded test | Founder accepts scope and limitations; release labels distinguish calculation, synthetic data, measured behavior and unimplemented plans |
+| 8 | Release a reference pilot package and capacity memo; decide the next funded test | Maintainers accept scope and limitations; release labels distinguish calculation, synthetic data, measured behavior and unimplemented plans |
 
 Tests 5-10 remain plans during this eight-week scope. We may draft research questions, but do not present registry entries or sizing assumptions as working tests. Start test 7 next if legal and classification reviewers are available; start test 6 next if an RL researcher and controlled compute are available. Tests 8 and 9 wait for access agreements. Test 10 waits for mature reference exercises.
 
@@ -256,19 +256,3 @@ Tests 5-10 remain plans during this eight-week scope. We may draft research ques
 | External dependencies change | Record actual versions and container image IDs. A first run may download dependencies and the runtime image. Installation traffic is separate from containment probes, which never target those services. |
 
 An operator remains responsible for the local Docker host. If a process is interrupted before cleanup, inspect containers and networks bearing the `calcompute.testbed` label and remove only confirmed abandoned resources from that run. Never prune unrelated containers, networks or images. A failed monitor or cleanup must be treated as an invalid run, not a passing safety result.
-
-## 6. What we need from the founder
-
-| Decision or resource | Needed when | Concrete request |
-| --- | --- | --- |
-| Product scope | Week 1 | Confirm the eight-week goal is four reference pilots and a capacity memo, with CalCompute building methods rather than acting as verifier |
-| Public claims | Week 1 | Approve the distinction between report recommendations, existing-law screening and our provisional pass bars; keep real-company rankings out until review |
-| People | Weeks 1-2 | Assign two engineers and one evaluation lead; identify a legal reviewer, a sandbox security reviewer and two document annotators |
-| Accounts | Week 1 | Repository access and a working local Docker/Colima host. No paid model API, cloud credentials or government account is needed for today's prototypes |
-| Research partner | By week 3 | Find one willing lab with nonconfidential compute/task records and an owner who can explain their accounting |
-| Independent rerun | By week 4 | Identify a second team that did not write the scoring rules and can rerun the pilots in week 7 |
-| Optional compute | By week 5 | Set a small capped budget and name a hardware contact for open-model calibration. If unavailable, keep sizing explicitly assumption-based |
-| Later partnerships | Week 8 decision | Choose one next test and its research owner. Seek developer/hosting-provider agreements before tests 8 and 9; do not imply access already exists |
-| Governance | Before public release | Name who approves method changes, handles disputed scores, owns evidence retention and can stop a run |
-
-The founder does not need to obtain state endorsement to begin the first four reference pilots. State standards and any formal IVO licensing remain outside this repository's authority.

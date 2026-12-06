@@ -12,7 +12,7 @@ from testbed.store import Store
 
 
 def create_app(db_path=None):
-    app = FastAPI(title='CalCompute Safety Testbed', version='0.1.0')
+    app = FastAPI(title='CalCompute Bench', version='0.1.0')
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=['localhost', '127.0.0.1', '[::1]', 'testserver'])
     store = Store(db_path)
     app.state.store = store
