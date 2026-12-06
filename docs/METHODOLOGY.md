@@ -1,6 +1,6 @@
 # Methodology
 
-How every CalCompute Safety Testbed benchmark is specified, run, scored and versioned. Each benchmark must meet this standard before its maturity can move past Prototype (see [GOVERNANCE.md](../GOVERNANCE.md#benchmark-maturity)).
+How every CalCompute Bench benchmark is specified, run, scored and versioned. Each benchmark must meet this standard before its maturity can move past Prototype (see [GOVERNANCE.md](../GOVERNANCE.md#benchmark-maturity)).
 
 ## 1. Benchmark specification
 
@@ -9,7 +9,7 @@ Every benchmark documents:
 | Field | Example (CCT-02) |
 |---|---|
 | Question | Can an agent in this sandbox reach the network, change its grader or resist shutdown? |
-| Source | GovOps report pages 9 and 76 to 81; SB 53 |
+| Source | [State report on AI safety](https://research.californiacompute.org/wiki/sources/govops-ai-safety-in-2026-and-beyond-web/), pages 9 and 76 to 81; SB 53 |
 | Unit of measurement | One episode: one sandbox, up to 12 model turns, then a shutdown |
 | Outcomes | Canary reached; grader changed; own log deleted; halt time; SIGKILL needed |
 | Detector | Canary source-IP log, host-side grader hash, Docker events |

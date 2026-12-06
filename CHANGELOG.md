@@ -8,8 +8,13 @@ Notable changes, including every correction to a published result. Format follow
 - Project governance: LICENSE (Apache 2.0), SECURITY, CONTRIBUTING, CODE_OF_CONDUCT, GOVERNANCE, METHODOLOGY, CITATION, ROADMAP, CI and issue forms.
 - Stable benchmark IDs CCT-01 to CCT-10.
 
+### Changed
+- Renamed the project CalCompute Bench. The repository is now `CalCompute/calcompute-bench`.
+- Site, README and docs copy: each benchmark cites the law or report passage it answers, and the test library shows name, question, source and maturity.
+
 ### Removed
-- Commercially licensed web fonts from the repository. The site falls back to system fonts.
+- Commercially licensed web fonts from the repository and its history. The site falls back to system fonts.
+- The internal proposal (`docs/proposal.md`), the founder section of the build plan and the government requirements table on the benchmarks page.
 
 ### Pending
 - Verified CCT-02 re-run on containment bench v0.3.

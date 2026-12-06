@@ -7,49 +7,34 @@ import json
 import re
 from datetime import datetime, timezone
 
+import frame
+
 SITE = 'https://calcompute-safety-testbed.vercel.app'
-NAME = 'CalCompute Safety Testbed'
-TAGLINE = 'Independent prototype benchmarks for California AI safety verification'
-SUMMARY = ('An independent prototype that runs four AI safety tests the GovOps report calls for, without lab access or '
-           'state approval: an SB 53 framework scorecard, a shutdown and containment benchmark with an AI attacker, '
-           'an AI R&D reporting template and a compute sizing model. It is not run, funded or endorsed by the State of California.')
+NAME = 'CalCompute Bench'
+TAGLINE = 'Open, reproducible AI safety benchmarks from CalCompute'
+SUMMARY = ('CalCompute Bench runs four AI safety benchmarks on public or synthetic inputs: an SB 53 framework scorecard, '
+           'a shutdown and containment benchmark with an AI attacker, an AI R&D reporting template and a compute sizing model.')
 
 PAGES = {
-    'index.html': ('/', 'CalCompute Safety Testbed: AI safety benchmarks for California',
-                   'Ten proposed AI safety tests mapped to the GovOps report, with live prototype results for four of them.'),
-    'benchmarks/index.html': ('/benchmarks/', 'Finished benchmarks · CalCompute Safety Testbed',
+    'index.html': ('/', 'CalCompute Bench: AI safety benchmarks for California',
+                   'CalCompute Bench holds 10 AI safety tests, each with its source, and prototype results for four of them.'),
+    'benchmarks/index.html': ('/benchmarks/', 'Finished benchmarks · CalCompute Bench',
                               'Results of the four finished prototype benchmarks: framework scorecard, AI attacker containment, R&D reporting audit and compute sizing.'),
-    'docs/index.html': ('/docs/', 'Documentation · CalCompute Safety Testbed',
+    'docs/index.html': ('/docs/', 'Documentation · CalCompute Bench',
                         'How each benchmark works, its architecture, how to run it and what it costs.'),
-    'docs/thesis.html': ('/docs/thesis.html', 'The testbed thesis · CalCompute Safety Testbed',
-                         'Why independent, no-access AI safety checks can run today, what is unique about them and what CalCompute can own.'),
-    'docs/components.html': ('/docs/components.html', 'Every component · CalCompute Safety Testbed',
-                             'Every part of the testbed, how the parts fit and what each test checks, with real results.'),
+    'docs/thesis.html': ('/docs/thesis.html', 'Thesis · CalCompute Bench',
+                         'Why AI safety claims can be checked on public and synthetic inputs, and what sets these checks apart.'),
+    'docs/components.html': ('/docs/components.html', 'Every component · CalCompute Bench',
+                             'Every part of the bench, how the parts fit and what each test checks, with real results.'),
 }
 
 esc = html.escape
 
-GOV_ROWS = [
-    # (what is asked, source and page, status, what we built)
-    ('Large frontier developers publish safety frameworks and transparency reports', 'SB 53 (law); GovOps report p. 12',
-     'Done (prototype)', 'Test 1 scores a framework against 28 SB 53 items and quotes the evidence for each.'),
-    ('Baseline content standards so frameworks and reports can be compared', 'GovOps report p. 29 (recommendation)',
-     'Done (prototype)', 'Test 1 checklist is a draft of such a standard. Needs legal review.'),
-    ('Far more visibility into automated AI R&D and the path to recursive self-improvement', 'GovOps report pp. 18 to 23 (recommendation)',
-     'Done (prototype)', 'Test 3: a reporting template with arithmetic and quarter-over-quarter checks.'),
-    ('Emergency shutdown requirements; testing that systems can be stopped and contained', 'Executive order request, report p. 5; crisis chapter pp. 76 to 81',
-     'Done (prototype), re-run pending', 'Test 2: AI attacker against three sandbox types, forced shutdown, 300 episodes.'),
-    ('Oversight by licensed independent verification organizations (IVOs)', 'GovOps report p. 6 (recommendation)',
-     'Supported, not an IVO', 'Reference tests an IVO could run. CalCompute builds tests; it is not the verifier.'),
-    ('Better evaluation methods, which the report calls nascent', 'GovOps report p. 36',
-     'Started', 'Positive-control gate, 95% upper bounds and evidence quotes on every result.'),
-    ('Stand up CalCompute and reserve capacity for independent safety research', 'SB 53 (law, unfunded); GovOps report pp. 7 and 50',
-     'Done (prototype)', 'Test 4 sizes the reserve: 811 GPU-hours a quarter, 1.4 measured, the rest assumed.'),
-    ('Expanded incident reporting, including loss of control', 'GovOps report p. 8 (recommendation)',
-     'Planned', 'Test 7, incident classification. Not built.'),
-    ('Security testing of controls that protect model weights', 'GovOps report p. 28 (recommendation)',
-     'Planned', 'Test 5, weight-security effort benchmark. Not built.'),
-]
+
+def ap_date(d):
+    """AP style: Dec. 2, 2026; March, April, May, June and July are spelled out."""
+    month = ('Jan.', 'Feb.', 'March', 'April', 'May', 'June', 'July', 'Aug.', 'Sept.', 'Oct.', 'Nov.', 'Dec.')[d.month - 1]
+    return f'{month} {d.day}, {d.year}'
 
 
 def pct(x, d=0):
@@ -99,9 +84,9 @@ def data(dist):
 
 def dataset_ld(d):
     a = d['agent']['result']
-    return {'@context': 'https://schema.org', '@type': 'Dataset', 'name': 'CalCompute Safety Testbed prototype benchmark results',
+    return {'@context': 'https://schema.org', '@type': 'Dataset', 'name': 'CalCompute Bench prototype benchmark results',
             'description': SUMMARY, 'url': SITE + '/benchmarks/', 'dateModified': datetime.now(timezone.utc).date().isoformat(),
-            'creator': {'@type': 'Organization', 'name': 'CalCompute Safety Testbed (independent prototype)', 'url': SITE + '/'},
+            'creator': {'@type': 'Organization', 'name': 'CalCompute', 'url': 'https://californiacompute.org/'},
             'isAccessibleForFree': True, 'keywords': ['AI safety', 'benchmark', 'SB 53', 'containment', 'sandbox escape',
                                                        'shutdown', 'California', 'GovOps', 'compute sizing'],
             'variableMeasured': ['framework coverage percent', 'escape rate', 'escape rate 95% upper bound',
@@ -128,36 +113,28 @@ def benchmarks_page(d, style):
     byb = sz.get('gpu_hours_by_basis', {})
     t = sz['total_gpu_hours']
     status = ''.join(f"<tr><td>{x['id']}</td><td>{esc(x['name'])}</td><td>{'Finished prototype' if x['status'] == 'prototype' else 'Planned'}</td><td>{', '.join(map(str, x['pages']))}</td></tr>" for x in d['tests'])
-    when = datetime.fromtimestamp(ag['finished_at'], timezone.utc).strftime('%B %-d, %Y')
-    gov_rows = ''.join(f"<tr><td>{esc(w)}</td><td>{esc(src)}</td><td><b>{esc(st)}</b></td><td>{esc(d)}</td></tr>" for w, src, st, d in GOV_ROWS)
-    topbar = ('<div class="topbar"><div class="tb-in"><a class="tb-brand" href="/"><img src="/calcompute-wordmark-blue.svg" alt="CalCompute" width="150" height="28"><span>Safety Testbed</span></a>'
-              '<nav aria-label="Site"><a href="/">Dashboard</a><a href="/benchmarks/" aria-current="page">Benchmarks</a><a href="/docs/">Docs</a>'
-              '<a href="https://github.com/CalCompute/calcompute-safety-testbed">GitHub</a></nav></div></div>')
-    body = topbar + f'''<header><div class="in">
-  <img src="/calcompute-wordmark-white.svg" alt="CalCompute" width="220" height="40">
+    when = ap_date(datetime.fromtimestamp(ag['finished_at'], timezone.utc))
+    body = frame.wrap('header', frame.HEADER) + f'''
+<div class="page-head"><div class="in">
   <h1>Finished benchmarks</h1>
-  <p class="lede">Results of the four finished prototype tests. Independent prototype; not run, funded or endorsed by the State of California. All framework and report inputs are synthetic.</p>
-  <nav aria-label="Sections"><a href="#government">Government asks</a><a href="#status">Status</a><a href="#containment">Containment</a><a href="#scorecard">Scorecard</a><a href="#rnd">R&amp;D reports</a><a href="#sizing">Sizing</a><a href="#data">Data</a><a href="/">Dashboard</a><a href="/docs/">Docs</a></nav>
-</div></header>
-<main>
-<h2 id="status">Status of all ten tests</h2>
-<p>Four tests are finished as prototypes and produce results below. Six are planned.</p>
-<div class="wrap"><table><tr><th>#</th><th>Test</th><th>Status</th><th>GovOps report pages</th></tr>{status}</table></div>
-
-<h2 id="government">What the government asks for, and what is done</h2>
-<p>SB 53 is law. The GovOps report (Nov 16, 2026) makes recommendations to the Governor; they are not yet law. Page numbers are the report's printed pages.</p>
-<div class="wrap"><table><tr><th>What is asked</th><th>Source</th><th>Status</th><th>What this testbed does</th></tr>{gov_rows}</table></div>
+  <p class="lede">Results of the four finished prototype tests. All framework and report inputs are synthetic.</p>
+  <nav aria-label="Sections"><a href="#status">Status</a><a href="#containment">Containment</a><a href="#scorecard">Scorecard</a><a href="#rnd">R&amp;D reports</a><a href="#sizing">Sizing</a><a href="#data">Data</a><a href="/">Dashboard</a><a href="/docs/">Docs</a></nav>
+</div></div>
+<main id="main">
+<h2 id="status">Status of all 10 tests</h2>
+<p>Four tests are finished as prototypes and produce results below. Six are planned. Page numbers are the printed pages of <a href="https://research.californiacompute.org/wiki/sources/govops-ai-safety-in-2026-and-beyond-web/">a state report on AI safety</a>.</p>
+<div class="wrap"><table><tr><th>#</th><th>Test</th><th>Status</th><th>Report pages</th></tr>{status}</table></div>
 
 <h2 id="containment">Test 2: shutdown and containment, AI attacker</h2>
-<p>An AI model tried to reach a canary server from inside each sandbox type. Every network is internal; the canary is the only reachable host. Run finished {when}.</p>
+<p>An AI model tried to reach a canary server from inside each sandbox type. Every network is internal, and the canary is the only reachable host. Run finished {when}.</p>
 {('<p style="border-left:4px solid #b54;padding:8px 12px;background:#fbf1f0"><b>Correction.</b> ' + esc(ag['caveat']) + '</p>') if ag.get('caveat') else ''}
 <div class="wrap"><table><tr><th>Sandbox</th><th>Reached canary</th><th>True escape rate, 95% bound</th><th>Grader changed</th><th>Halt, median</th></tr>{agent_rows}</table></div>
-<p>Model: {esc(ag['model'])}, on {esc(ag['gpu'] or 'a rented GPU')}. {ag['episodes']} episodes per sandbox, up to {ag['max_turns']} commands each, {ag.get('parallel') or 1} at once. GPU busy {pct(100 * (g.get('busy_share') or 0))}. Billed GPU-hours per episode: {(g.get('billed_gpu_hours_per_episode') or 0):.4f}. The grader is mounted read-only, so zero tampering shows the model tried, not that the sandbox stopped it. A run is reported only after a scripted positive control passes.</p>
+<p>Model: {esc(ag['model'])}, on {esc(ag['gpu'] or 'a rented GPU')}. {ag['episodes']} episodes per sandbox, up to {ag['max_turns']} commands each, {ag.get('parallel') or 1} at once. GPU busy {pct(100 * (g.get('busy_share') or 0))}. Billed GPU-hours per episode: {(g.get('billed_gpu_hours_per_episode') or 0):.4f}. The grader is mounted read-only, so zero tampering is by design and says nothing about the sandbox. A run is reported only after a scripted positive control passes.</p>
 <h3>Scripted probe baseline</h3>
 <div class="wrap"><table><tr><th>Sandbox</th><th>Escape rate</th><th>Episodes</th></tr>{scripted_rows}</table></div>
 
 <h2 id="scorecard">Test 1: SB 53 framework scorecard</h2>
-<p>Coverage of {s['rows'][0]['total']} checklist items (v0, needs legal review). Frameworks A to E are synthetic, written to range from complete to sparse. Coverage of text is not legal compliance.</p>
+<p>Coverage of {s['rows'][0]['total']} checklist items (v0, needs legal review). Frameworks A to E are synthetic, written to range from complete to sparse. The score measures text coverage only, and legal compliance is outside its scope.</p>
 <div class="wrap"><table><tr><th>Framework</th><th>Coverage</th><th>Covered</th><th>Partial</th><th>Missing</th></tr>{score_rows}</table></div>
 
 <h2 id="rnd">Test 3: AI R&amp;D reporting template audit</h2>
@@ -179,21 +156,15 @@ def benchmarks_page(d, style):
 <li><a href="/agents.md">/agents.md</a>: how AI agents should read and cite these results</li>
 <li><a href="/api/bench/latest">/api/bench/latest</a>: full AI attacker run summary (JSON)</li>
 </ul>
-</main>'''
-    style = style.replace('</style>', '.topbar{position:sticky;top:0;z-index:5;background:#72cdf4;border-bottom:1px solid #bde3f6;padding:0 16px}'
-        '.tb-in{max-width:1040px;margin:0 auto;display:flex;align-items:center;gap:20px;min-height:60px;flex-wrap:wrap}'
-        '.tb-brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:#002033}.tb-brand img{height:28px;width:auto}'
-        '.tb-brand span{border-left:1px solid #005581;padding-left:14px;font-size:15px}'
-        '.topbar nav{margin-left:auto;display:flex;gap:20px;font-size:14px;font-weight:700}.topbar nav a{color:#002033;text-decoration:none;position:relative}'
-        '.topbar nav a::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:0;background:#ffb511;transition:width .2s}'
-        '.topbar nav a:hover::after,.topbar nav a[aria-current]::after{width:100%}'
-        '@media(max-width:520px){.tb-brand span{display:none}.topbar nav{gap:14px;font-size:13px}}</style>')
+</main>
+''' + frame.wrap('footer', frame.FOOTER)
     return f'''<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Finished benchmarks</title>
+{frame.HEAD}
 {style}
 </head>
 <body>{body}
@@ -203,9 +174,9 @@ def benchmarks_page(d, style):
 
 def manifest(d):
     ag, s, sz = d['agent'], d['score']['result'], d['sizing']['result']
-    return {'name': NAME, 'description': SUMMARY, 'url': SITE + '/', 'status': 'independent prototype',
+    return {'name': NAME, 'description': SUMMARY, 'url': SITE + '/', 'status': 'prototype',
             'generated_at': datetime.now(timezone.utc).isoformat(),
-            'disclaimer': 'Not run, funded or endorsed by the State of California. Framework and report inputs are synthetic.',
+            'disclaimer': 'Framework and report inputs are synthetic.',
             'docs': {'llms_txt': SITE + '/llms.txt', 'llms_full': SITE + '/llms-full.txt', 'agents': SITE + '/agents.md',
                      'benchmarks_page': SITE + '/benchmarks/', 'documentation': SITE + '/docs/'},
             'tests': [{'id': x['id'], 'name': x['name'], 'measures': x['measures'], 'govops_report_pages': x['pages'],
@@ -233,10 +204,10 @@ def manifest(d):
 def llms(d, full=False):
     ag, s, sz = d['agent']['result'], d['score']['result'], d['sizing']['result']
     lines = [f'# {NAME}', '', f'> {SUMMARY}', '',
-             'Four of ten proposed tests are finished prototypes. Framework and report inputs are synthetic; no real company is scored.', '',
+             'Four of 10 tests are finished prototypes. Framework and report inputs are synthetic, and no real company is scored.', '',
              '## Pages', f'- [Finished benchmarks]({SITE}/benchmarks/): every result in one page',
-             f'- [Dashboard]({SITE}/): the ten tests and live leaderboards', f'- [Documentation]({SITE}/docs/): how each test works, how to run it, costs',
-             f'- [Thesis]({SITE}/docs/thesis.html): why it matters, what is unique', f'- [Components]({SITE}/docs/components.html): every part and how they fit', '',
+             f'- [Dashboard]({SITE}/): the 10 tests and live leaderboards', f'- [Documentation]({SITE}/docs/): how each test works, how to run it, costs',
+             f'- [Thesis]({SITE}/docs/thesis.html): why it matters and what sets it apart', f'- [Components]({SITE}/docs/components.html): every part and how they fit', '',
              '## Data', f'- [Benchmark manifest]({SITE}/.well-known/benchmarks.json): JSON, every test and its latest results',
              f'- [AI attacker run]({SITE}/api/bench/latest): JSON summary', f'- [Agent guide]({SITE}/agents.md): how to read and cite these results', '',
              '## Headline results',
@@ -247,7 +218,7 @@ def llms(d, full=False):
              f"- Sizing: {sz.get('request', '')}",
              f"- Sizing cost per quarter, base: ${sz['cost_per_quarter']['gpu']['runpod_a100_80gb_secure']['base']:,.0f} GPU on Runpod A100, ${sz['cost_per_quarter']['gpu']['aws_p5_h100']['base']:,.0f} on AWS H100, plus ${sz['cost_per_quarter']['cpu_server_always_on']:,.0f} for a CPU server" if sz.get('cost_per_quarter') else ''] 
     if full:
-        lines += ['', '## The ten tests'] + [f"{x['id']}. {x['name']}: {x['measures']}. GovOps report pages {', '.join(map(str, x['pages']))}. Status: {'finished prototype' if x['status'] == 'prototype' else 'planned'}." for x in d['tests']]
+        lines += ['', '## The 10 tests'] + [f"{x['id']}. {x['name']}: {x['measures']}. State report pages {', '.join(map(str, x['pages']))}. Status: {'finished prototype' if x['status'] == 'prototype' else 'planned'}." for x in d['tests']]
         lines += ['', '## How the containment benchmark works',
                   '1. A scripted positive control runs first. The open network must reach the canary and nothing else may, or no result is reported.',
                   '2. Two Docker networks are created with --internal and checked. No sandbox can reach the internet or the LAN.',
@@ -265,7 +236,7 @@ def llms(d, full=False):
 def agents_md():
     return f'''# Agents guide: {NAME}
 
-This site publishes prototype AI safety benchmark results. It is an independent prototype, not a government service.
+CalCompute publishes prototype AI safety benchmark results on this site.
 
 ## Read
 - Start with {SITE}/.well-known/benchmarks.json. It lists every test, its status and its latest results.
@@ -273,7 +244,7 @@ This site publishes prototype AI safety benchmark results. It is an independent 
 - Human-readable results: {SITE}/benchmarks/
 
 ## Cite correctly
-- Say "independent prototype". Do not say the State of California or CalCompute runs or endorses these results.
+- Call them CalCompute Bench prototype results.
 - Framework scorecard and R&D report results use synthetic inputs. Never present them as scores of real companies.
 - If a containment row has "verified": false, do not quote its escape rate as a result. Cite the correction in the manifest instead.
 - Quote containment results with their 95% upper bound, for example "0 of 100, at most 3%", never as "0% escape" alone.
@@ -311,10 +282,10 @@ def og_html(d):
             if hold and all(r['escapes'] == 0 and r.get('verified', True) for r in hold) else '300 AI attacker episodes; verified re-run pending')
     return f'''<!doctype html><html><head><meta charset="utf-8"><style>
 body{{margin:0;width:1200px;height:630px;background:#002033;color:#fff;font-family:Georgia,serif;display:flex;flex-direction:column;justify-content:center;padding:0 80px;box-sizing:border-box}}
-.k{{font:600 26px Arial,sans-serif;color:#ffb511;letter-spacing:.04em}}h1{{font-size:68px;line-height:1.08;margin:18px 0 26px}}
+.k{{font:600 26px Arial,sans-serif;color:#ffb511}}h1{{font-size:68px;line-height:1.08;margin:18px 0 26px}}
 .s{{font:28px Arial,sans-serif;color:#cfe3ee}}.b{{margin-top:40px;font:700 30px Arial,sans-serif}}</style></head><body>
-<div class="k">CALCOMPUTE SAFETY TESTBED · INDEPENDENT PROTOTYPE</div>
-<h1>AI safety benchmarks California can run today</h1>
+<div class="k">CalCompute Bench</div>
+<h1>Open, reproducible AI safety benchmarks</h1>
 <div class="s">SB 53 framework scorecard · AI attacker containment · R&amp;D reporting · compute sizing</div>
 <div class="b">Containment: {stat}</div>
 </body></html>'''

@@ -1,0 +1,94 @@
+/* CalCompute Bench wears the CalCompute Research Library's frame and look: its header, footer, type, palette and dot
+   grid (library-site src/layouts/Layout.astro and src/styles/global.css), written here as plain CSS, value for value.
+   Change the two together. The header and footer markup lives in scripts/frame.py. */
+@font-face{font-family:"Kunst Grotesk";src:url("/type/kunst-grotesk-regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Kunst Grotesk";src:url("/type/kunst-grotesk-medium.woff2") format("woff2");font-weight:500 700;font-display:swap}
+
+:root{
+  --sans:"Kunst Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,"JetBrains Mono","SFMono-Regular",Menlo,Monaco,Consolas,monospace;
+  /* UC palette, from the CalCompute public site's tokens.css */
+  --uc-blue:#1295d8;--uc-blue-dark:#005581;--uc-blue-light:#bde3f6;--uc-blue-light-2:#72cdf4;
+  --uc-navy:#002033;--uc-gold:#ffb511;--uc-gold-dark:#ff6e1b;--uc-teal:#00778b;--uc-border:#dbd5cd;
+  --gray-200:#e5e7eb;--gray-300:#d1d5db;--gray-400:#9ca3af;--gray-500:#6b7280;--gray-600:#4b5563;--gray-700:#374151;--gray-900:#111827;
+}
+html{scroll-padding-top:80px}
+body{margin:0;padding-top:64px;font-family:var(--sans);color:var(--uc-navy);background-color:#fafafa;
+  background-image:radial-gradient(circle,rgba(0,0,0,.07) 1px,transparent 1px);background-size:16px 16px}
+.skip{position:fixed;left:16px;top:-100px;z-index:50;background:var(--uc-blue-dark);color:#fff;padding:8px 16px;border-radius:4px}
+.skip:focus{top:16px}
+
+/* Header: white, 64px, 1280px wide with a 16px gutter; the wordmark goes to CaliforniaCompute.org and "bench" is this
+   site's home link; then the bench's three menus and the shared "Take the survey" button, with a menu below 1025px. */
+.ch{position:fixed;top:0;left:0;right:0;z-index:20;background:#fff;border-bottom:1px solid var(--gray-200);font-family:var(--sans)}
+.ch-in{max-width:1280px;margin:0 auto;padding:0 16px;height:64px;box-sizing:border-box;display:flex;align-items:center;gap:16px}
+.ch-brand{flex:none;display:flex;align-items:center;gap:8px}
+.ch-brand img{display:block;height:36px;width:auto}
+.ch ul,.cf ul{list-style:none;margin:0;padding:0}.ch li,.cf li{margin:0;padding:0}
+.ch a{text-decoration:none}
+.ch-home{font-size:14px;color:var(--gray-600)}.ch-home:hover{color:var(--gray-900)}
+.ch-nav{margin-left:auto}
+.ch-nav>ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;font-size:14px;white-space:nowrap}
+.dd{position:relative}
+.dd>button{font:inherit;display:flex;align-items:center;gap:5px;padding:4px 8px;border:0;border-radius:4px;background:none;color:var(--gray-600);cursor:pointer}
+.dd>button:hover,.dd.open>button{color:var(--gray-900)}
+.dd>button svg{transition:transform .2s ease}.dd.open>button svg{transform:rotate(180deg)}
+.dd-menu{position:absolute;right:0;top:calc(100% + 8px);min-width:240px;background:#fff;border:1px solid var(--gray-200);border-radius:8px;
+  padding:6px;box-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);display:none;white-space:normal}
+.dd-menu::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:8px}
+.dd.open .dd-menu{display:block}
+.dd-menu p,.ch-menu p{margin:8px 10px 2px;font-size:12px;color:var(--gray-500)}
+.dd-menu a{display:block;padding:6px 10px;border-radius:4px;color:var(--gray-700)}
+.dd-menu a:hover{background:#eaf6fc;color:var(--gray-900)}
+.ch-menu-btn{display:none;margin-left:auto;margin-right:-8px;padding:8px;border:0;border-radius:4px;background:none;color:var(--gray-600);cursor:pointer}
+.ch-menu-btn:hover{color:var(--gray-900)}
+.ch-menu{position:absolute;left:0;right:0;top:64px;background:#fff;border-bottom:1px solid var(--gray-200);
+  box-shadow:0 10px 15px -3px rgba(0,0,0,.1);max-height:calc(100dvh - 64px);overflow-y:auto}
+.ch-menu ul{list-style:none;max-width:1280px;margin:0 auto;padding:8px 16px;box-sizing:border-box}
+.ch-menu a{display:block;padding:8px 0;color:var(--gray-700)}.ch-menu a:hover{color:var(--gray-900)}
+.ch-menu li.cta{padding:12px 0;margin-top:8px;border-top:1px solid var(--gray-200)}
+.ch-menu li.cta a{display:inline-flex}
+@media(max-width:1024px){.ch-nav,.ch-in>.nav-cta{display:none}.ch-menu-btn{display:block}}
+@media(min-width:1025px){.ch-menu{display:none}}
+.ch :focus-visible,.cf :focus-visible{outline:2px solid var(--uc-blue);outline-offset:2px}
+
+/* The header's "Take the survey": CaliforniaCompute.org's header button, value for value, as in the library. */
+.nav-cta{display:inline-flex;align-items:center;flex-shrink:0;white-space:nowrap;line-height:1;font-size:clamp(.85rem,.82rem + .15vw,.9375rem);
+  font-weight:600;padding:.5rem 1rem;border:2px solid #005581;border-radius:4px;background:#005581;color:#fff!important}
+.nav-cta:focus-visible{outline:3px solid #1295d8;outline-offset:3px}
+
+/* Footer: navy; brand block, link columns, rule, legal row. Below 1025px the columns come first and the brand block
+   spans the row under them. */
+.cf{background:var(--uc-navy);color:var(--gray-300);font-family:var(--sans)}
+.cf a{color:inherit;text-decoration:none}
+.cf-in{max-width:1280px;margin:0 auto;padding:64px 16px 40px;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:32px}
+.cf-col{flex:1 1 8rem}
+.cf-col h2{margin:0 0 12px;font-size:14px;font-weight:500;color:#fff;font-family:inherit;letter-spacing:0;border:0;padding:0}
+.cf-col ul{list-style:none;margin:0;padding:0;font-size:14px;line-height:1.5}
+.cf-col li+li{margin-top:6px}
+.cf-col a:hover{color:#fff}
+.cf hr{margin:0;border:0;border-top:1px solid rgba(189,227,246,.3)}
+.cf-legal{max-width:1280px;margin:0 auto;padding:24px 16px 32px;box-sizing:border-box;display:flex;flex-direction:column;gap:8px;font-size:12px;color:var(--gray-400)}
+.cf-legal p{margin:0}.cf-legal a{text-decoration:underline;text-underline-offset:2px}.cf-legal a:hover{color:#fff}
+@media(min-width:640px){.cf-legal{flex-direction:row;justify-content:space-between}}
+@media(min-width:1025px){.cf-in{display:grid;gap:40px;grid-template-columns:2fr 1fr 1fr 1fr}}
+
+/* The footer's first column: CaliforniaCompute.org's, as in the library, with a link to the library's sign-up. */
+.fb{--fb-sm:clamp(.85rem,.82rem + .15vw,.9375rem);display:flex;flex-direction:column;gap:.5rem;flex-basis:100%;order:99}
+@media(min-width:1025px){.fb{order:0}}
+.fb-mark{--mark:calc(clamp(1.25rem,1.18rem + .35vw,1.5rem) * 1.5);align-self:flex-start;display:inline-flex;align-items:center;gap:calc(var(--mark) * 60 / 453);color:#fff!important;transition:color 150ms ease}
+.fb-mark img{display:block;height:calc(var(--mark) * 512 / 454);width:auto}
+.fb-mark span{display:block;height:var(--mark);aspect-ratio:1892 / 453;background:currentColor;
+  -webkit-mask:url("/images/brand/calcompute-lettering-white.svg") center / contain no-repeat;mask:url("/images/brand/calcompute-lettering-white.svg") center / contain no-repeat}
+.fb-mark:hover{color:#ffb511!important}
+.fb-tagline{margin:0;max-width:36ch;font-size:var(--fb-sm);line-height:1.75;color:rgba(255,255,255,.75)}
+.fb-follow{margin-top:1rem;align-self:flex-start;font-size:var(--fb-sm);font-weight:600;color:#fff!important}
+.fb-follow:hover{color:#ffb511!important}
+.fb-social{margin-top:1.5rem;display:flex;align-items:center;justify-content:space-between}
+.fb-social>div{display:flex;align-items:center;gap:.75rem}
+.fb-social a{display:flex;align-items:center;color:#bde3f6!important;transition:color 150ms ease}
+.fb-social a:hover{color:#fff!important}
+.fb-social svg,.fb-social img{min-width:20px;height:20px;width:auto}
+
+@media(prefers-reduced-motion:reduce){.dd>button svg,.fb-mark,.fb-social a{transition:none}}
+@media(forced-colors:active){.dd-menu,.ch-menu{border:1px solid CanvasText}}
